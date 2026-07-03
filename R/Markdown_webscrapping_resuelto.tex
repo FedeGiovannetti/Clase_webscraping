@@ -1,0 +1,1967 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Webscrapping},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Webscrapping}
+\author{}
+\date{\vspace{-2.5em}2025-05-26}
+
+\begin{document}
+\maketitle
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(rvest)}
+\FunctionTok{library}\NormalTok{(dplyr)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Adjuntando el paquete: 'dplyr'
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:stats':
+## 
+##     filter, lag
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:base':
+## 
+##     intersect, setdiff, setequal, union
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(httr2)}
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\end{Highlighting}
+\end{Shaded}
+
+El \textbf{web scraping} es una técnica utilizada para extraer
+información de páginas web. Para acceder a una página web desde R se
+suele utilizar el paquete \texttt{rvest} el cual nos permite hacer una
+solicitud (request) al servidor deseado mediante la función
+\texttt{read\_html()}
+
+\subsection{Scrappeando tablas}\label{scrappeando-tablas}
+
+Un uso actual del webscrapping muy común es lo que tiene que ver conlos
+\emph{football analytics}. Supongamos que nos interesa explorar la
+página \url{https://fbref.com/} para ver cómo quedó la tabla de la
+Primera División Argentina.
+
+Primero, creamos un objeto con toda la info de la tabla. Es decir,
+extraemos el html
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{url }\OtherTok{\textless{}{-}} \StringTok{"https://fbref.com/es/comps/21/Estadisticas{-}de{-}Liga{-}Profesional{-}Argentina"}
+
+\NormalTok{pagina\_fbref }\OtherTok{\textless{}{-}} \FunctionTok{read\_html}\NormalTok{(url)}
+
+\NormalTok{pagina\_fbref}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## {html_document}
+## <html data-version="klecko-" data-root="/home/fb/deploy/www/base" lang="es" class="no-js">
+## [1] <head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8 ...
+## [2] <body class="fb">\n<div id="wrap">\n  \n  <div id="translations" role="na ...
+\end{verbatim}
+
+\texttt{rvest} tiene la función \texttt{html\_table} que nos permite
+extraer tablas de cualquier página web. Veamos que nos devuelve
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tablas\_1\_div }\OtherTok{\textless{}{-}} \FunctionTok{html\_table}\NormalTok{(pagina\_fbref)}
+
+\NormalTok{tablas\_1\_div}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [[1]]
+## # A tibble: 30 x 20
+##       RL Equipo      PJ    PG    PE    PP    GF    GC    DG   Pts `Pts/PJ`    xG
+##    <int> <chr>    <int> <int> <int> <int> <int> <int> <int> <int>    <dbl> <dbl>
+##  1     1 Rosario~    16    10     5     1    22     8    14    35     2.19  19.8
+##  2     2 Arg Jun~    16     9     6     1    24     9    15    33     2.06  20.8
+##  3     3 Boca Ju~    16    10     3     3    24    11    13    33     2.06  19.5
+##  4     4 River P~    16     8     7     1    21     9    12    31     1.94  24.3
+##  5     5 Indepen~    16     8     5     3    23    12    11    29     1.81  18.6
+##  6     6 Racing ~    16     9     1     6    26    16    10    28     1.75  22.2
+##  7     7 Huracán     16     7     6     3    19    12     7    27     1.69  18.8
+##  8     8 Tigre       16     8     3     5    18    12     6    27     1.69  19.3
+##  9     9 San Lor~    16     7     6     3    14    10     4    27     1.69  15.7
+## 10    10 Ind. Ri~    16     7     6     3    20    17     3    27     1.69  18.6
+## # i 20 more rows
+## # i 8 more variables: xGA <dbl>, xGD <dbl>, `xGD/90` <dbl>, `Últimos 5` <chr>,
+## #   Asistencia <chr>, `Máximo Goleador del Equipo` <chr>, Portero <chr>,
+## #   Notas <lgl>
+## 
+## [[2]]
+## # A tibble: 31 x 28
+##    ``    ``    Local Local Local Local Local Local Local Local Local Local Local
+##    <chr> <chr> <chr> <chr> <chr> <chr> <chr> <chr> <chr> <chr> <chr> <chr> <chr>
+##  1 RL    Equi~ PJ    PG    PE    PP    GF    GC    DG    Pts   Pts/~ xG    xGA  
+##  2 1     Rosa~ 7     7     0     0     14    4     +10   21    3.00  11.9  5.2  
+##  3 2     Arg ~ 9     6     2     1     16    4     +12   20    2.22  12.2  5.2  
+##  4 3     Boca~ 8     7     1     0     14    2     +12   22    2.75  10.5  5.0  
+##  5 4     Rive~ 9     6     2     1     14    7     +7    20    2.22  17.1  9.7  
+##  6 5     Inde~ 8     6     2     0     16    2     +14   20    2.50  12.5  5.6  
+##  7 6     Raci~ 7     5     0     2     14    5     +9    15    2.14  12.7  6.7  
+##  8 7     Hura~ 8     4     3     1     11    5     +6    15    1.88  11.4  6.3  
+##  9 8     Tigre 8     4     2     2     8     5     +3    14    1.75  11.7  6.0  
+## 10 9     San ~ 8     4     2     2     9     7     +2    14    1.75  9.8   7.8  
+## # i 21 more rows
+## # i 15 more variables: Local <chr>, Local <chr>, Visitante <chr>,
+## #   Visitante <chr>, Visitante <chr>, Visitante <chr>, Visitante <chr>,
+## #   Visitante <chr>, Visitante <chr>, Visitante <chr>, Visitante <chr>,
+## #   Visitante <chr>, Visitante <chr>, Visitante <chr>, Visitante <chr>
+## 
+## [[3]]
+## # A tibble: 15 x 16
+##       RL Equipo      PJ    PG    PE    PP    GF    GC    DG   Pts `Pts/PJ`    xG
+##    <int> <chr>    <int> <int> <int> <int> <int> <int> <int> <int>    <dbl> <dbl>
+##  1     1 Arg Jun~    16     9     6     1    24     9    15    33     2.06  20.8
+##  2     2 Boca Ju~    16    10     3     3    24    11    13    33     2.06  19.5
+##  3     3 Racing ~    16     9     1     6    26    16    10    28     1.75  22.2
+##  4     4 Huracán     16     7     6     3    19    12     7    27     1.69  18.8
+##  5     5 Tigre       16     8     3     5    18    12     6    27     1.69  19.3
+##  6     6 Ind. Ri~    16     7     6     3    20    17     3    27     1.69  18.6
+##  7     7 Barraca~    16     7     5     4    20    18     2    26     1.63  16.6
+##  8     8 Estudia~    16     5     6     5    18    19    -1    21     1.31  18.5
+##  9     9 Newell'~    16     5     4     7    12    15    -3    19     1.19  17.8
+## 10    10 Defensa~    16     5     4     7    18    22    -4    19     1.19  14  
+## 11    11 Cen. Có~    16     5     3     8    21    22    -1    18     1.13  22  
+## 12    12 Belgrano    16     3     8     5    13    23   -10    17     1.06  15.7
+## 13    13 Aldosivi    16     4     3     9    18    28   -10    15     0.94  15.3
+## 14    14 Banfield    16     3     5     8    14    19    -5    14     0.88  14.7
+## 15    15 Unión       16     3     5     8    11    17    -6    14     0.88  19.4
+## # i 4 more variables: xGA <dbl>, xGD <dbl>, `xGD/90` <dbl>, Notas <chr>
+## 
+## [[4]]
+## # A tibble: 15 x 16
+##       RL Equipo      PJ    PG    PE    PP    GF    GC    DG   Pts `Pts/PJ`    xG
+##    <int> <chr>    <int> <int> <int> <int> <int> <int> <int> <int>    <dbl> <dbl>
+##  1     1 Rosario~    16    10     5     1    22     8    14    35     2.19  19.8
+##  2     2 River P~    16     8     7     1    21     9    12    31     1.94  24.3
+##  3     3 Indepen~    16     8     5     3    23    12    11    29     1.81  18.6
+##  4     4 San Lor~    16     7     6     3    14    10     4    27     1.69  15.7
+##  5     5 Deporti~    16     5     9     2    13     7     6    24     1.5   14.4
+##  6     6 Platense    16     6     5     5    13    11     2    23     1.44  15.3
+##  7     7 Lanús       16     4     8     4    13    11     2    20     1.25  19.2
+##  8     8 Institu~    16     5     3     8    16    20    -4    18     1.13  16.1
+##  9     9 Godoy C~    16     3     8     5     8    18   -10    17     1.06   9.8
+## 10    10 Atlé Tu~    16     5     1    10    17    21    -4    16     1     19.2
+## 11    11 Gimnasi~    16     4     4     8     9    18    -9    16     1     13.6
+## 12    12 Sarmien~    16     2     9     5    11    19    -8    15     0.94  16.4
+## 13    13 Vélez S~    16     4     2    10     7    22   -15    14     0.88  11.1
+## 14    14 Talleres    16     2     7     7    11    15    -4    13     0.81  18.6
+## 15    15 San Mar~    16     2     3    11     5    18   -13     9     0.56  12  
+## # i 4 more variables: xGA <dbl>, xGD <dbl>, `xGD/90` <dbl>, Notas <chr>
+## 
+## [[5]]
+## # A tibble: 30 x 12
+##       RL Equipo      PJ    PG    PE    PP    GF    GC    DG   Pts `Pts/PJ` Notas
+##    <int> <chr>    <int> <int> <int> <int> <int> <int> <int> <int>    <dbl> <lgl>
+##  1     1 River P~    70    38    21    11   109    50    59   135     1.93 NA   
+##  2     2 Boca Ju~    70    34    17    19    87    58    29   119     1.7  NA   
+##  3     3 Talleres    70    29    24    17    87    65    22   111     1.59 NA   
+##  4     4 Racing ~    70    32    14    24   104    81    23   110     1.57 NA   
+##  5     5 Rosario~    70    28    25    17    85    67    18   109     1.56 NA   
+##  6     6 Arg Jun~    70    28    19    23    77    59    18   103     1.47 NA   
+##  7     7 Estudia~    70    25    27    18    89    77    12   102     1.46 NA   
+##  8     8 San Lor~    70    26    24    20    57    49     8   102     1.46 NA   
+##  9     9 Lanús       70    24    29    17    79    69    10   101     1.44 NA   
+## 10    10 Huracán     70    25    23    22    65    59     6    98     1.4  NA   
+## # i 20 more rows
+## 
+## [[6]]
+## # A tibble: 31 x 32
+##    ``          ``    ``    ``    `Tiempo Jugado` `Tiempo Jugado` `Tiempo Jugado`
+##    <chr>       <chr> <chr> <chr> <chr>           <chr>           <chr>          
+##  1 Equipo      PL    Edad  Pos.  PJ              Titular         Mín            
+##  2 Aldosivi    27    27.6  46.8  16              176             1,440          
+##  3 Arg Juniors 27    28.0  62.1  16              176             1,440          
+##  4 Atlé Tucum~ 27    29.4  50.9  16              176             1,440          
+##  5 Banfield    28    24.6  44.2  16              176             1,440          
+##  6 Barracas C~ 21    27.7  38.9  16              176             1,440          
+##  7 Belgrano    27    29.4  49.0  16              176             1,440          
+##  8 Boca Junio~ 31    28.3  56.1  16              176             1,440          
+##  9 Cen. Córdo~ 28    27.4  52.8  16              176             1,440          
+## 10 Defensa y ~ 29    28.2  51.8  16              176             1,440          
+## # i 21 more rows
+## # i 25 more variables: `Tiempo Jugado` <chr>, Rendimiento <chr>,
+## #   Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>,
+## #   Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>, Expectativa <chr>,
+## #   Expectativa <chr>, Expectativa <chr>, Expectativa <chr>, Progresión <chr>,
+## #   Progresión <chr>, `Por 90 Minutos` <chr>, `Por 90 Minutos` <chr>,
+## #   `Por 90 Minutos` <chr>, `Por 90 Minutos` <chr>, `Por 90 Minutos` <chr>, ...
+## 
+## [[7]]
+## # A tibble: 31 x 32
+##    ``          ``    ``    ``    `Tiempo Jugado` `Tiempo Jugado` `Tiempo Jugado`
+##    <chr>       <chr> <chr> <chr> <chr>           <chr>           <chr>          
+##  1 Equipo      PL    Edad  Pos.  PJ              Titular         Mín            
+##  2 vs. Aldosi~ 27    27.2  53.3  16              176             1,440          
+##  3 vs. Arg Ju~ 27    27.6  37.9  16              176             1,440          
+##  4 vs. Atlé T~ 27    27.9  49.1  16              176             1,440          
+##  5 vs. Banfie~ 28    27.5  55.8  16              176             1,440          
+##  6 vs. Barrac~ 21    27.8  61.1  16              176             1,440          
+##  7 vs. Belgra~ 27    27.9  51.0  16              176             1,440          
+##  8 vs. Boca J~ 31    27.9  43.9  16              176             1,440          
+##  9 vs. Cen. C~ 28    27.7  47.3  16              176             1,440          
+## 10 vs. Defens~ 29    27.3  48.2  16              176             1,440          
+## # i 21 more rows
+## # i 25 more variables: `Tiempo Jugado` <chr>, Rendimiento <chr>,
+## #   Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>,
+## #   Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>, Expectativa <chr>,
+## #   Expectativa <chr>, Expectativa <chr>, Expectativa <chr>, Progresión <chr>,
+## #   Progresión <chr>, `Por 90 Minutos` <chr>, `Por 90 Minutos` <chr>,
+## #   `Por 90 Minutos` <chr>, `Por 90 Minutos` <chr>, `Por 90 Minutos` <chr>, ...
+## 
+## [[8]]
+## # A tibble: 31 x 21
+##    ``      ``    `Tiempo Jugado` `Tiempo Jugado` `Tiempo Jugado` `Tiempo Jugado`
+##    <chr>   <chr> <chr>           <chr>           <chr>           <chr>          
+##  1 Equipo  PL    PJ              Titular         Mín             90 s           
+##  2 Aldosi~ 2     16              16              1,440           16.0           
+##  3 Arg Ju~ 1     16              16              1,440           16.0           
+##  4 Atlé T~ 2     16              16              1,440           16.0           
+##  5 Banfie~ 1     16              16              1,440           16.0           
+##  6 Barrac~ 1     16              16              1,440           16.0           
+##  7 Belgra~ 2     16              16              1,440           16.0           
+##  8 Boca J~ 2     16              16              1,440           16.0           
+##  9 Cen. C~ 2     16              16              1,440           16.0           
+## 10 Defens~ 1     16              16              1,440           16.0           
+## # i 21 more rows
+## # i 15 more variables: Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>,
+## #   Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>,
+## #   Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>,
+## #   `Tiros penales` <chr>, `Tiros penales` <chr>, `Tiros penales` <chr>,
+## #   `Tiros penales` <chr>, `Tiros penales` <chr>
+## 
+## [[9]]
+## # A tibble: 31 x 21
+##    ``      ``    `Tiempo Jugado` `Tiempo Jugado` `Tiempo Jugado` `Tiempo Jugado`
+##    <chr>   <chr> <chr>           <chr>           <chr>           <chr>          
+##  1 Equipo  PL    PJ              Titular         Mín             90 s           
+##  2 vs. Al~ 2     16              16              1,440           16.0           
+##  3 vs. Ar~ 1     16              16              1,440           16.0           
+##  4 vs. At~ 2     16              16              1,440           16.0           
+##  5 vs. Ba~ 1     16              16              1,440           16.0           
+##  6 vs. Ba~ 1     16              16              1,440           16.0           
+##  7 vs. Be~ 2     16              16              1,440           16.0           
+##  8 vs. Bo~ 2     16              16              1,440           16.0           
+##  9 vs. Ce~ 2     16              16              1,440           16.0           
+## 10 vs. De~ 1     16              16              1,440           16.0           
+## # i 21 more rows
+## # i 15 more variables: Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>,
+## #   Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>,
+## #   Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>,
+## #   `Tiros penales` <chr>, `Tiros penales` <chr>, `Tiros penales` <chr>,
+## #   `Tiros penales` <chr>, `Tiros penales` <chr>
+## 
+## [[10]]
+## # A tibble: 31 x 28
+##    ``          ``    ``    Goles Goles Goles Goles Goles Expectativa Expectativa
+##    <chr>       <chr> <chr> <chr> <chr> <chr> <chr> <chr> <chr>       <chr>      
+##  1 Equipo      PL    90 s  GC    PD    TL    TE    GC    PSxG        PSxG/SoT   
+##  2 Aldosivi    2     16.0  28    3     1     1     0     20.4        0.26       
+##  3 Arg Juniors 1     16.0  9     0     0     2     1     9.7         0.22       
+##  4 Atlé Tucum~ 2     16.0  21    2     2     2     1     21.8        0.31       
+##  5 Banfield    1     16.0  19    3     0     1     0     21.6        0.26       
+##  6 Barracas C~ 1     16.0  18    0     1     2     2     15.8        0.24       
+##  7 Belgrano    2     16.0  23    1     2     5     0     20.8        0.33       
+##  8 Boca Junio~ 2     16.0  11    0     1     2     0     12.7        0.28       
+##  9 Cen. Córdo~ 2     16.0  22    2     1     4     1     20.4        0.35       
+## 10 Defensa y ~ 1     16.0  22    1     1     2     0     22.3        0.29       
+## # i 21 more rows
+## # i 18 more variables: Expectativa <chr>, Expectativa <chr>, Iniciado <chr>,
+## #   Iniciado <chr>, Iniciado <chr>, Pases <chr>, Pases <chr>, Pases <chr>,
+## #   Pases <chr>, `Saques de meta` <chr>, `Saques de meta` <chr>,
+## #   `Saques de meta` <chr>, `Pases cruzados` <chr>, `Pases cruzados` <chr>,
+## #   `Pases cruzados` <chr>, Barredora <chr>, Barredora <chr>, Barredora <chr>
+## 
+## [[11]]
+## # A tibble: 31 x 28
+##    ``          ``    ``    Goles Goles Goles Goles Goles Expectativa Expectativa
+##    <chr>       <chr> <chr> <chr> <chr> <chr> <chr> <chr> <chr>       <chr>      
+##  1 Equipo      PL    90 s  GC    PD    TL    TE    GC    PSxG        PSxG/SoT   
+##  2 vs. Aldosi~ 2     16.0  18    2     1     2     0     21.4        0.25       
+##  3 vs. Arg Ju~ 1     16.0  24    0     0     2     1     24.7        0.33       
+##  4 vs. Atlé T~ 2     16.0  17    0     0     2     2     18.6        0.33       
+##  5 vs. Banfie~ 1     16.0  14    2     1     1     1     14.6        0.27       
+##  6 vs. Barrac~ 1     16.0  20    2     0     4     0     18.5        0.32       
+##  7 vs. Belgra~ 2     16.0  13    2     0     0     1     15.1        0.27       
+##  8 vs. Boca J~ 2     16.0  24    0     1     2     1     22.0        0.40       
+##  9 vs. Cen. C~ 2     16.0  21    3     0     5     1     23.5        0.29       
+## 10 vs. Defens~ 1     16.0  18    0     0     1     0     15.8        0.24       
+## # i 21 more rows
+## # i 18 more variables: Expectativa <chr>, Expectativa <chr>, Iniciado <chr>,
+## #   Iniciado <chr>, Iniciado <chr>, Pases <chr>, Pases <chr>, Pases <chr>,
+## #   Pases <chr>, `Saques de meta` <chr>, `Saques de meta` <chr>,
+## #   `Saques de meta` <chr>, `Pases cruzados` <chr>, `Pases cruzados` <chr>,
+## #   `Pases cruzados` <chr>, Barredora <chr>, Barredora <chr>, Barredora <chr>
+## 
+## [[12]]
+## # A tibble: 31 x 20
+##    ``          ``    ``    Estándar Estándar Estándar Estándar Estándar Estándar
+##    <chr>       <chr> <chr> <chr>    <chr>    <chr>    <chr>    <chr>    <chr>   
+##  1 Equipo      PL    90 s  Gls.     Dis      DaP      % de TT  T/90     TalArc/~
+##  2 Aldosivi    27    16.0  18       224      75       33.5     14.00    4.69    
+##  3 Arg Juniors 27    16.0  23       223      69       30.9     13.94    4.31    
+##  4 Atlé Tucum~ 27    16.0  15       183      54       29.5     11.44    3.38    
+##  5 Banfield    28    16.0  13       164      46       28.0     10.25    2.87    
+##  6 Barracas C~ 21    16.0  20       158      48       30.4     9.87     3.00    
+##  7 Belgrano    27    16.0  12       169      47       27.8     10.56    2.94    
+##  8 Boca Junio~ 31    16.0  23       166      52       31.3     10.37    3.25    
+##  9 Cen. Córdo~ 28    16.0  20       192      67       34.9     12.00    4.19    
+## 10 Defensa y ~ 29    16.0  18       190      64       33.7     11.87    4.00    
+## # i 21 more rows
+## # i 11 more variables: Estándar <chr>, Estándar <chr>, Estándar <chr>,
+## #   Estándar <chr>, Estándar <chr>, Estándar <chr>, Expectativa <chr>,
+## #   Expectativa <chr>, Expectativa <chr>, Expectativa <chr>, Expectativa <chr>
+## 
+## [[13]]
+## # A tibble: 31 x 20
+##    ``          ``    ``    Estándar Estándar Estándar Estándar Estándar Estándar
+##    <chr>       <chr> <chr> <chr>    <chr>    <chr>    <chr>    <chr>    <chr>   
+##  1 Equipo      PL    90 s  Gls.     Dis      DaP      % de TT  T/90     TalArc/~
+##  2 vs. Aldosi~ 27    16.0  28       189      68       36.0     11.81    4.25    
+##  3 vs. Arg Ju~ 27    16.0  8        146      44       30.1     9.12     2.75    
+##  4 vs. Atlé T~ 27    16.0  20       200      61       30.5     12.50    3.81    
+##  5 vs. Banfie~ 28    16.0  19       170      63       37.1     10.62    3.94    
+##  6 vs. Barrac~ 21    16.0  16       201      65       32.3     12.56    4.06    
+##  7 vs. Belgra~ 27    16.0  23       192      57       29.7     12.00    3.56    
+##  8 vs. Boca J~ 31    16.0  11       176      48       27.3     11.00    3.00    
+##  9 vs. Cen. C~ 28    16.0  21       177      53       29.9     11.06    3.31    
+## 10 vs. Defens~ 29    16.0  22       197      71       36.0     12.31    4.44    
+## # i 21 more rows
+## # i 11 more variables: Estándar <chr>, Estándar <chr>, Estándar <chr>,
+## #   Estándar <chr>, Estándar <chr>, Estándar <chr>, Expectativa <chr>,
+## #   Expectativa <chr>, Expectativa <chr>, Expectativa <chr>, Expectativa <chr>
+## 
+## [[14]]
+## # A tibble: 31 x 26
+##    ``      ``    ``    Total Total Total Total Total Cortos Cortos Cortos Medios
+##    <chr>   <chr> <chr> <chr> <chr> <chr> <chr> <chr> <chr>  <chr>  <chr>  <chr> 
+##  1 Equipo  PL    90 s  Cmp   Int.  % Cmp Dist~ Dist~ Cmp    Int.   % Cmp  Cmp   
+##  2 Aldosi~ 27    16.0  4624  6428  71.9  87852 40235 1849   2223   83.2   2056  
+##  3 Arg Ju~ 27    16.0  7243  8932  81.1  1352~ 47331 2965   3347   88.6   3237  
+##  4 Atlé T~ 27    16.0  4882  6643  73.5  92137 40142 1988   2392   83.1   2139  
+##  5 Banfie~ 28    16.0  3948  5531  71.4  74535 32714 1643   2007   81.9   1687  
+##  6 Barrac~ 21    16.0  3396  5039  67.4  66228 33013 1394   1748   79.7   1382  
+##  7 Belgra~ 27    16.0  4413  6047  73.0  81765 34985 1916   2256   84.9   1804  
+##  8 Boca J~ 31    16.0  6239  7701  81.0  1150~ 40485 2616   2953   88.6   2819  
+##  9 Cen. C~ 28    16.0  5654  7327  77.2  1060~ 38643 2311   2698   85.7   2548  
+## 10 Defens~ 29    16.0  5367  7019  76.5  1052~ 43655 2088   2470   84.5   2412  
+## # i 21 more rows
+## # i 14 more variables: Medios <chr>, Medios <chr>, Largos <chr>, Largos <chr>,
+## #   Largos <chr>, `` <chr>, `` <chr>, Expectativa <chr>, Expectativa <chr>,
+## #   `` <chr>, `` <chr>, `` <chr>, `` <chr>, `` <chr>
+## 
+## [[15]]
+## # A tibble: 31 x 26
+##    ``      ``    ``    Total Total Total Total Total Cortos Cortos Cortos Medios
+##    <chr>   <chr> <chr> <chr> <chr> <chr> <chr> <chr> <chr>  <chr>  <chr>  <chr> 
+##  1 Equipo  PL    90 s  Cmp   Int.  % Cmp Dist~ Dist~ Cmp    Int.   % Cmp  Cmp   
+##  2 vs. Al~ 27    16.0  5462  7275  75.1  1040~ 42485 2203   2620   84.1   2429  
+##  3 vs. Ar~ 27    16.0  3866  5504  70.2  75250 33168 1521   1917   79.3   1718  
+##  4 vs. At~ 27    16.0  4765  6473  73.6  88275 37489 2084   2478   84.1   2017  
+##  5 vs. Ba~ 28    16.0  5296  7006  75.6  1018~ 39866 2075   2485   83.5   2354  
+##  6 vs. Ba~ 21    16.0  6195  7904  78.4  1139~ 41416 2537   2893   87.7   2851  
+##  7 vs. Be~ 27    16.0  4730  6400  73.9  93327 37314 1833   2181   84.0   2055  
+##  8 vs. Bo~ 31    16.0  4578  6064  75.5  84821 34756 2044   2382   85.8   1826  
+##  9 vs. Ce~ 28    16.0  5073  6705  75.7  95818 39085 2029   2397   84.6   2269  
+## 10 vs. De~ 29    16.0  4726  6508  72.6  90706 38079 1896   2261   83.9   2022  
+## # i 21 more rows
+## # i 14 more variables: Medios <chr>, Medios <chr>, Largos <chr>, Largos <chr>,
+## #   Largos <chr>, `` <chr>, `` <chr>, Expectativa <chr>, Expectativa <chr>,
+## #   `` <chr>, `` <chr>, `` <chr>, `` <chr>, `` <chr>
+## 
+## [[16]]
+## # A tibble: 31 x 18
+##    ``       ``    ``    ``    `Tipos de pases` `Tipos de pases` `Tipos de pases`
+##    <chr>    <chr> <chr> <chr> <chr>            <chr>            <chr>           
+##  1 Equipo   PL    90 s  Int.  Balón vivo       Balón muerto     FK              
+##  2 Aldosivi 27    16.0  6428  5617             780              181             
+##  3 Arg Jun~ 27    16.0  8932  8132             774              227             
+##  4 Atlé Tu~ 27    16.0  6643  5832             770              190             
+##  5 Banfield 28    16.0  5531  4701             812              247             
+##  6 Barraca~ 21    16.0  5039  4226             793              257             
+##  7 Belgrano 27    16.0  6047  5281             736              192             
+##  8 Boca Ju~ 31    16.0  7701  6899             775              234             
+##  9 Cen. Có~ 28    16.0  7327  6553             752              200             
+## 10 Defensa~ 29    16.0  7019  6266             718              191             
+## # i 21 more rows
+## # i 11 more variables: `Tipos de pases` <chr>, `Tipos de pases` <chr>,
+## #   `Tipos de pases` <chr>, `Tipos de pases` <chr>, `Tipos de pases` <chr>,
+## #   `Saques de esquina` <chr>, `Saques de esquina` <chr>,
+## #   `Saques de esquina` <chr>, Resultados <chr>, Resultados <chr>,
+## #   Resultados <chr>
+## 
+## [[17]]
+## # A tibble: 31 x 18
+##    ``       ``    ``    ``    `Tipos de pases` `Tipos de pases` `Tipos de pases`
+##    <chr>    <chr> <chr> <chr> <chr>            <chr>            <chr>           
+##  1 Equipo   PL    90 s  Int.  Balón vivo       Balón muerto     FK              
+##  2 vs. Ald~ 27    16.0  7275  6410             848              220             
+##  3 vs. Arg~ 27    16.0  5504  4744             735              199             
+##  4 vs. Atl~ 27    16.0  6473  5642             808              229             
+##  5 vs. Ban~ 28    16.0  7006  6148             826              243             
+##  6 vs. Bar~ 21    16.0  7904  7176             670              187             
+##  7 vs. Bel~ 27    16.0  6400  5596             776              238             
+##  8 vs. Boc~ 31    16.0  6064  5287             757              214             
+##  9 vs. Cen~ 28    16.0  6705  5970             709              169             
+## 10 vs. Def~ 29    16.0  6508  5666             805              209             
+## # i 21 more rows
+## # i 11 more variables: `Tipos de pases` <chr>, `Tipos de pases` <chr>,
+## #   `Tipos de pases` <chr>, `Tipos de pases` <chr>, `Tipos de pases` <chr>,
+## #   `Saques de esquina` <chr>, `Saques de esquina` <chr>,
+## #   `Saques de esquina` <chr>, Resultados <chr>, Resultados <chr>,
+## #   Resultados <chr>
+## 
+## [[18]]
+## # A tibble: 31 x 19
+##    ``       ``    ``    ACT   ACT   `Tipos de SCA` `Tipos de SCA` `Tipos de SCA`
+##    <chr>    <chr> <chr> <chr> <chr> <chr>          <chr>          <chr>         
+##  1 Equipo   PL    90 s  ACT   SCA90 PassLive       PassDead       HASTA         
+##  2 Aldosivi 27    16.0  390   24.37 267            50             19            
+##  3 Arg Jun~ 27    16.0  400   25.00 297            36             17            
+##  4 Atlé Tu~ 27    16.0  309   19.31 225            33             9             
+##  5 Banfield 28    16.0  287   17.94 203            32             17            
+##  6 Barraca~ 21    16.0  270   16.88 182            35             17            
+##  7 Belgrano 27    16.0  299   18.69 204            39             12            
+##  8 Boca Ju~ 31    16.0  298   18.62 215            28             21            
+##  9 Cen. Có~ 28    16.0  345   21.56 242            41             14            
+## 10 Defensa~ 29    16.0  339   21.19 256            29             13            
+## # i 21 more rows
+## # i 11 more variables: `Tipos de SCA` <chr>, `Tipos de SCA` <chr>,
+## #   `Tipos de SCA` <chr>, ACG <chr>, ACG <chr>, `Tipos de GCA` <chr>,
+## #   `Tipos de GCA` <chr>, `Tipos de GCA` <chr>, `Tipos de GCA` <chr>,
+## #   `Tipos de GCA` <chr>, `Tipos de GCA` <chr>
+## 
+## [[19]]
+## # A tibble: 31 x 19
+##    ``       ``    ``    ACT   ACT   `Tipos de SCA` `Tipos de SCA` `Tipos de SCA`
+##    <chr>    <chr> <chr> <chr> <chr> <chr>          <chr>          <chr>         
+##  1 Equipo   PL    90 s  ACT   SCA90 PassLive       PassDead       HASTA         
+##  2 vs. Ald~ 27    16.0  329   20.56 247            30             8             
+##  3 vs. Arg~ 27    16.0  245   15.31 170            30             11            
+##  4 vs. Atl~ 27    16.0  352   22.00 240            41             18            
+##  5 vs. Ban~ 28    16.0  316   19.75 224            31             17            
+##  6 vs. Bar~ 21    16.0  368   23.00 270            34             20            
+##  7 vs. Bel~ 27    16.0  336   21.00 229            38             17            
+##  8 vs. Boc~ 31    16.0  293   18.31 185            46             12            
+##  9 vs. Cen~ 28    16.0  307   19.19 218            37             13            
+## 10 vs. Def~ 29    16.0  361   22.56 248            42             19            
+## # i 21 more rows
+## # i 11 more variables: `Tipos de SCA` <chr>, `Tipos de SCA` <chr>,
+## #   `Tipos de SCA` <chr>, ACG <chr>, ACG <chr>, `Tipos de GCA` <chr>,
+## #   `Tipos de GCA` <chr>, `Tipos de GCA` <chr>, `Tipos de GCA` <chr>,
+## #   `Tipos de GCA` <chr>, `Tipos de GCA` <chr>
+## 
+## [[20]]
+## # A tibble: 31 x 19
+##    ``          ``    ``    Derribos Derribos Derribos Derribos Derribos Desafíos
+##    <chr>       <chr> <chr> <chr>    <chr>    <chr>    <chr>    <chr>    <chr>   
+##  1 Equipo      PL    90 s  Tkl      TklG     3.º def. 3.º cen~ 3.º ata~ Tkl     
+##  2 Aldosivi    27    16.0  359      221      153      162      44       161     
+##  3 Arg Juniors 27    16.0  296      184      125      127      44       136     
+##  4 Atlé Tucum~ 27    16.0  295      180      133      137      25       142     
+##  5 Banfield    28    16.0  290      176      141      117      32       146     
+##  6 Barracas C~ 21    16.0  221      134      113      82       26       118     
+##  7 Belgrano    27    16.0  268      159      119      117      32       135     
+##  8 Boca Junio~ 31    16.0  299      207      153      109      37       155     
+##  9 Cen. Córdo~ 28    16.0  247      155      102      109      36       142     
+## 10 Defensa y ~ 29    16.0  255      158      128      106      21       127     
+## # i 21 more rows
+## # i 10 more variables: Desafíos <chr>, Desafíos <chr>, Desafíos <chr>,
+## #   Bloqueos <chr>, Bloqueos <chr>, Bloqueos <chr>, `` <chr>, `` <chr>,
+## #   `` <chr>, `` <chr>
+## 
+## [[21]]
+## # A tibble: 31 x 19
+##    ``          ``    ``    Derribos Derribos Derribos Derribos Derribos Desafíos
+##    <chr>       <chr> <chr> <chr>    <chr>    <chr>    <chr>    <chr>    <chr>   
+##  1 Equipo      PL    90 s  Tkl      TklG     3.º def. 3.º cen~ 3.º ata~ Tkl     
+##  2 vs. Aldosi~ 27    16.0  283      185      117      138      28       157     
+##  3 vs. Arg Ju~ 27    16.0  325      194      163      133      29       157     
+##  4 vs. Atlé T~ 27    16.0  236      146      104      110      22       123     
+##  5 vs. Banfie~ 28    16.0  336      229      159      145      32       174     
+##  6 vs. Barrac~ 21    16.0  296      203      127      136      33       161     
+##  7 vs. Belgra~ 27    16.0  238      160      121      94       23       130     
+##  8 vs. Boca J~ 31    16.0  274      175      116      121      37       116     
+##  9 vs. Cen. C~ 28    16.0  257      154      120      108      29       118     
+## 10 vs. Defens~ 29    16.0  251      158      96       127      28       102     
+## # i 21 more rows
+## # i 10 more variables: Desafíos <chr>, Desafíos <chr>, Desafíos <chr>,
+## #   Bloqueos <chr>, Bloqueos <chr>, Bloqueos <chr>, `` <chr>, `` <chr>,
+## #   `` <chr>, `` <chr>
+## 
+## [[22]]
+## # A tibble: 31 x 26
+##    ``         ``    ``    ``    Toques Toques Toques Toques Toques Toques Toques
+##    <chr>      <chr> <chr> <chr> <chr>  <chr>  <chr>  <chr>  <chr>  <chr>  <chr> 
+##  1 Equipo     PL    Pos.  90 s  Toques Def. ~ 3.º d~ 3.º c~ 3.º a~ Ataq.~ Balón~
+##  2 Aldosivi   27    46.8  16.0  8591   848    2775   3972   1951   246    8589  
+##  3 Arg Junio~ 27    62.1  16.0  10907  903    3269   5145   2586   388    10905 
+##  4 Atlé Tucu~ 27    50.9  16.0  8489   794    2518   4206   1843   286    8488  
+##  5 Banfield   28    44.2  16.0  7621   782    2409   3520   1775   236    7619  
+##  6 Barracas ~ 21    38.9  16.0  6846   856    2479   2938   1529   223    6843  
+##  7 Belgrano   27    49.0  16.0  7863   820    2553   3544   1834   254    7861  
+##  8 Boca Juni~ 31    56.1  16.0  9497   832    3042   4537   1988   280    9495  
+##  9 Cen. Córd~ 28    52.8  16.0  9155   653    2465   4708   2079   309    9151  
+## 10 Defensa y~ 29    51.8  16.0  9000   984    3033   3991   2062   252    8999  
+## # i 21 more rows
+## # i 15 more variables: Tomas <chr>, Tomas <chr>, Tomas <chr>, Tomas <chr>,
+## #   Tomas <chr>, Transportes <chr>, Transportes <chr>, Transportes <chr>,
+## #   Transportes <chr>, Transportes <chr>, Transportes <chr>, Transportes <chr>,
+## #   Transportes <chr>, Recepción <chr>, Recepción <chr>
+## 
+## [[23]]
+## # A tibble: 31 x 26
+##    ``         ``    ``    ``    Toques Toques Toques Toques Toques Toques Toques
+##    <chr>      <chr> <chr> <chr> <chr>  <chr>  <chr>  <chr>  <chr>  <chr>  <chr> 
+##  1 Equipo     PL    Pos.  90 s  Toques Def. ~ 3.º d~ 3.º c~ 3.º a~ Ataq.~ Balón~
+##  2 vs. Aldos~ 27    53.3  16.0  9324   796    2663   4578   2169   308    9321  
+##  3 vs. Arg J~ 27    37.9  16.0  7590   951    2730   3395   1552   244    7590  
+##  4 vs. Atlé ~ 27    49.1  16.0  8423   857    2649   4041   1825   295    8419  
+##  5 vs. Banfi~ 28    55.8  16.0  8938   844    2791   4255   1994   255    8933  
+##  6 vs. Barra~ 21    61.1  16.0  9619   687    2404   4938   2382   255    9619  
+##  7 vs. Belgr~ 27    51.0  16.0  8209   821    2675   3656   1972   274    8207  
+##  8 vs. Boca ~ 31    43.9  16.0  7884   762    2246   3820   1903   236    7884  
+##  9 vs. Cen. ~ 28    47.3  16.0  8523   883    2722   4158   1715   255    8521  
+## 10 vs. Defen~ 29    48.2  16.0  8363   859    2802   3616   2035   363    8362  
+## # i 21 more rows
+## # i 15 more variables: Tomas <chr>, Tomas <chr>, Tomas <chr>, Tomas <chr>,
+## #   Tomas <chr>, Transportes <chr>, Transportes <chr>, Transportes <chr>,
+## #   Transportes <chr>, Transportes <chr>, Transportes <chr>, Transportes <chr>,
+## #   Transportes <chr>, Recepción <chr>, Recepción <chr>
+## 
+## [[24]]
+## # A tibble: 31 x 23
+##    ``               ``    ``    `Tiempo Jugado` `Tiempo Jugado` `Tiempo Jugado`
+##    <chr>            <chr> <chr> <chr>           <chr>           <chr>          
+##  1 Equipo           PL    Edad  PJ              Mín             Mn/PJ          
+##  2 Aldosivi         27    27.6  16              1,440           90             
+##  3 Arg Juniors      27    28.0  16              1,440           90             
+##  4 Atlé Tucumán     27    29.4  16              1,440           90             
+##  5 Banfield         28    24.6  16              1,440           90             
+##  6 Barracas Central 21    27.7  16              1,440           90             
+##  7 Belgrano         27    29.4  16              1,440           90             
+##  8 Boca Juniors     31    28.3  16              1,440           90             
+##  9 Cen. Córdoba–SdE 28    27.4  16              1,440           90             
+## 10 Defensa y Just   29    28.2  16              1,440           90             
+## # i 21 more rows
+## # i 17 more variables: `Tiempo Jugado` <chr>, `Tiempo Jugado` <chr>,
+## #   Titular <chr>, Titular <chr>, Titular <chr>, Sup. <chr>, Sup. <chr>,
+## #   Sup. <chr>, `Logros del equipo` <chr>, `Logros del equipo` <chr>,
+## #   `Logros del equipo` <chr>, `Logros del equipo` <chr>,
+## #   `Logros del equipo` <chr>, `Logros del equipo (xG)` <chr>,
+## #   `Logros del equipo (xG)` <chr>, `Logros del equipo (xG)` <chr>, ...
+## 
+## [[25]]
+## # A tibble: 31 x 23
+##    ``                ``    ``    `Tiempo Jugado` `Tiempo Jugado` `Tiempo Jugado`
+##    <chr>             <chr> <chr> <chr>           <chr>           <chr>          
+##  1 Equipo            PL    Edad  PJ              Mín             Mn/PJ          
+##  2 vs. Aldosivi      27    27.2  16              1,440           90             
+##  3 vs. Arg Juniors   27    27.6  16              1,440           90             
+##  4 vs. Atlé Tucumán  27    27.9  16              1,440           90             
+##  5 vs. Banfield      28    27.5  16              1,440           90             
+##  6 vs. Barracas Cen~ 21    27.8  16              1,440           90             
+##  7 vs. Belgrano      27    27.9  16              1,440           90             
+##  8 vs. Boca Juniors  31    27.9  16              1,440           90             
+##  9 vs. Cen. Córdoba~ 28    27.7  16              1,440           90             
+## 10 vs. Defensa y Ju~ 29    27.3  16              1,440           90             
+## # i 21 more rows
+## # i 17 more variables: `Tiempo Jugado` <chr>, `Tiempo Jugado` <chr>,
+## #   Titular <chr>, Titular <chr>, Titular <chr>, Sup. <chr>, Sup. <chr>,
+## #   Sup. <chr>, `Logros del equipo` <chr>, `Logros del equipo` <chr>,
+## #   `Logros del equipo` <chr>, `Logros del equipo` <chr>,
+## #   `Logros del equipo` <chr>, `Logros del equipo (xG)` <chr>,
+## #   `Logros del equipo (xG)` <chr>, `Logros del equipo (xG)` <chr>, ...
+## 
+## [[26]]
+## # A tibble: 31 x 19
+##    ``    ``    ``    Rendimiento Rendimiento Rendimiento Rendimiento Rendimiento
+##    <chr> <chr> <chr> <chr>       <chr>       <chr>       <chr>       <chr>      
+##  1 Equi~ PL    90 s  TA          TR          2a amarilla Fls         FR         
+##  2 Aldo~ 27    16.0  35          2           1           200         163        
+##  3 Arg ~ 27    16.0  30          1           0           184         203        
+##  4 Atlé~ 27    16.0  38          0           0           207         163        
+##  5 Banf~ 28    16.0  47          1           1           238         214        
+##  6 Barr~ 21    16.0  37          0           0           178         191        
+##  7 Belg~ 27    16.0  44          4           2           225         165        
+##  8 Boca~ 31    16.0  46          2           1           201         212        
+##  9 Cen.~ 28    16.0  22          2           0           155         178        
+## 10 Defe~ 29    16.0  36          2           1           182         154        
+## # i 21 more rows
+## # i 11 more variables: Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>,
+## #   Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>,
+## #   Rendimiento <chr>, `Duelos aéreos` <chr>, `Duelos aéreos` <chr>,
+## #   `Duelos aéreos` <chr>
+## 
+## [[27]]
+## # A tibble: 31 x 19
+##    ``    ``    ``    Rendimiento Rendimiento Rendimiento Rendimiento Rendimiento
+##    <chr> <chr> <chr> <chr>       <chr>       <chr>       <chr>       <chr>      
+##  1 Equi~ PL    90 s  TA          TR          2a amarilla Fls         FR         
+##  2 vs. ~ 27    16.0  35          3           1           176         182        
+##  3 vs. ~ 27    16.0  41          1           1           212         174        
+##  4 vs. ~ 27    16.0  29          1           0           177         197        
+##  5 vs. ~ 28    16.0  35          1           1           233         222        
+##  6 vs. ~ 21    16.0  44          1           0           211         169        
+##  7 vs. ~ 27    16.0  30          1           0           175         210        
+##  8 vs. ~ 31    16.0  42          1           0           222         189        
+##  9 vs. ~ 28    16.0  41          2           1           191         141        
+## 10 vs. ~ 29    16.0  30          0           0           166         173        
+## # i 21 more rows
+## # i 11 more variables: Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>,
+## #   Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>, Rendimiento <chr>,
+## #   Rendimiento <chr>, `Duelos aéreos` <chr>, `Duelos aéreos` <chr>,
+## #   `Duelos aéreos` <chr>
+\end{verbatim}
+
+Algo que nos suele interesar cuando scrapeamos es juntar (mergear) dos
+tablas ubicadas en la misma página. Por ejemplo: ¿Hay alguna relación
+entre la edad promedio de un equipo y la cantidad de puntos?
+
+para eso, podemos usar \textbf{pd.merge()} indicando en el parámetro
+\textbf{on=} cuál queremos que sea la columna en común.
+
+Como vemos, tablas\_1\_div es un elemento de tipo \emph{Large list} que
+contiene todas las tablas que estan en esa url. Vamos a utilizar la
+primera tabla que contiene las posiciones. ¿Cómo podrían extraerla?
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tabla\_liga }\OtherTok{=}\NormalTok{ tablas\_1\_div[[}\DecValTok{1}\NormalTok{]]}
+\NormalTok{tabla\_liga}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 30 x 20
+##       RL Equipo      PJ    PG    PE    PP    GF    GC    DG   Pts `Pts/PJ`    xG
+##    <int> <chr>    <int> <int> <int> <int> <int> <int> <int> <int>    <dbl> <dbl>
+##  1     1 Rosario~    16    10     5     1    22     8    14    35     2.19  19.8
+##  2     2 Arg Jun~    16     9     6     1    24     9    15    33     2.06  20.8
+##  3     3 Boca Ju~    16    10     3     3    24    11    13    33     2.06  19.5
+##  4     4 River P~    16     8     7     1    21     9    12    31     1.94  24.3
+##  5     5 Indepen~    16     8     5     3    23    12    11    29     1.81  18.6
+##  6     6 Racing ~    16     9     1     6    26    16    10    28     1.75  22.2
+##  7     7 Huracán     16     7     6     3    19    12     7    27     1.69  18.8
+##  8     8 Tigre       16     8     3     5    18    12     6    27     1.69  19.3
+##  9     9 San Lor~    16     7     6     3    14    10     4    27     1.69  15.7
+## 10    10 Ind. Ri~    16     7     6     3    20    17     3    27     1.69  18.6
+## # i 20 more rows
+## # i 8 more variables: xGA <dbl>, xGD <dbl>, `xGD/90` <dbl>, `Últimos 5` <chr>,
+## #   Asistencia <chr>, `Máximo Goleador del Equipo` <chr>, Portero <chr>,
+## #   Notas <lgl>
+\end{verbatim}
+
+Usando distintos índices en nuestro ``data'' podemos acceder a otras
+tablas con otros datos. Exploren un rato a ver qué encuentran. ¿Qué
+problemas encuentran en los datos y en las tablas?
+
+A mi me intereso la tabla data{[}{[}2{]}{]} que contiene información
+desagregada por partidos visitantes y de local
+
+\paragraph{Para quedar arriba de la tabla qué es más importante? ¿Ganar
+de visitante o de
+local?}\label{para-quedar-arriba-de-la-tabla-quuxe9-es-muxe1s-importante-ganar-de-visitante-o-de-local}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tabla\_localia }\OtherTok{=} \FunctionTok{as.data.frame}\NormalTok{(tablas\_1\_div[}\DecValTok{2}\NormalTok{])}
+\CommentTok{\# tabla\_localia}
+
+
+
+\FunctionTok{colnames}\NormalTok{(tabla\_localia) }\OtherTok{\textless{}{-}} \FunctionTok{paste}\NormalTok{(tabla\_localia[}\DecValTok{1}\NormalTok{,], }\FunctionTok{colnames}\NormalTok{(tabla\_localia), }\AttributeTok{sep =} \StringTok{"\_"}\NormalTok{)}
+
+\NormalTok{tabla\_localia }\OtherTok{\textless{}{-}}\NormalTok{ tabla\_localia[}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{,]}
+\NormalTok{tabla\_localia}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    RL_Var.1           Equipo_Var.2 PJ_Local PG_Local.1 PE_Local.2 PP_Local.3
+## 2         1        Rosario Central        7          7          0          0
+## 3         2            Arg Juniors        9          6          2          1
+## 4         3           Boca Juniors        8          7          1          0
+## 5         4            River Plate        9          6          2          1
+## 6         5          Independiente        8          6          2          0
+## 7         6            Racing Club        7          5          0          2
+## 8         7                Huracán        8          4          3          1
+## 9         8                  Tigre        8          4          2          2
+## 10        9            San Lorenzo        8          4          2          2
+## 11       10         Ind. Rivadavia        8          4          3          1
+## 12       11       Barracas Central        8          5          1          2
+## 13       12      Deportivo Riestra        8          2          6          0
+## 14       13               Platense        8          3          4          1
+## 15       14         Estudiantes–LP        7          4          2          1
+## 16       15                  Lanús        8          3          4          1
+## 17       16            Newell's OB        8          3          2          3
+## 18       17         Defensa y Just        7          2          2          3
+## 19       18       Cen. Córdoba–SdE        9          4          2          3
+## 20       19              Instituto        7          4          2          1
+## 21       20               Belgrano        8          2          4          2
+## 22       21             Godoy Cruz        8          1          6          1
+## 23       22           Atlé Tucumán        8          4          0          4
+## 24       23            Gimnasia–LP        8          3          3          2
+## 25       24              Sarmiento        8          1          6          1
+## 26       25               Aldosivi        8          2          2          4
+## 27       26               Banfield        8          2          4          2
+## 28       27                  Unión        9          3          4          2
+## 29       28        Vélez Sarsfield        8          2          1          5
+## 30       29               Talleres        8          1          2          5
+## 31       30 San Martín de San Juan        9          2          1          6
+##    GF_Local.4 GC_Local.5 DG_Local.6 Pts_Local.7 Pts/PJ_Local.8 xG_Local.9
+## 2          14          4        +10          21           3.00       11.9
+## 3          16          4        +12          20           2.22       12.2
+## 4          14          2        +12          22           2.75       10.5
+## 5          14          7         +7          20           2.22       17.1
+## 6          16          2        +14          20           2.50       12.5
+## 7          14          5         +9          15           2.14       12.7
+## 8          11          5         +6          15           1.88       11.4
+## 9           8          5         +3          14           1.75       11.7
+## 10          9          7         +2          14           1.75        9.8
+## 11         12         10         +2          15           1.88       12.1
+## 12         13         10         +3          16           2.00        9.2
+## 13          5          1         +4          12           1.50        7.8
+## 14          7          5         +2          13           1.63        7.3
+## 15         10          5         +5          14           2.00        9.0
+## 16          9          5         +4          13           1.63       11.0
+## 17          6          4         +2          11           1.38        8.9
+## 18          6          7         -1           8           1.14        7.2
+## 19         12          8         +4          14           1.56       14.4
+## 20         11          3         +8          14           2.00        9.3
+## 21          9         10         -1          10           1.25        9.8
+## 22          3          5         -2           9           1.13        5.3
+## 23         13         10         +3          12           1.50       12.9
+## 24          7          7          0          12           1.50        7.4
+## 25          6          6          0           9           1.13       10.3
+## 26          9         18         -9           8           1.00        8.7
+## 27          9          6         +3          10           1.25        7.6
+## 28          8          6         +2          13           1.44       13.0
+## 29          2          7         -5           7           0.88        6.6
+## 30          7         10         -3           5           0.63       10.0
+## 31          4         11         -7           7           0.78        6.8
+##    xGA_Local.10 xGD_Local.11 xGD/90_Local.12 PJ_Visitante PG_Visitante.1
+## 2           5.2         +6.7           +0.96            9              3
+## 3           5.2         +7.0           +0.78            7              3
+## 4           5.0         +5.5           +0.69            8              3
+## 5           9.7         +7.4           +0.82            7              2
+## 6           5.6         +6.9           +0.86            8              2
+## 7           6.7         +6.0           +0.86            9              4
+## 8           6.3         +5.0           +0.63            8              3
+## 9           6.0         +5.6           +0.70            8              4
+## 10          7.8         +2.0           +0.25            8              3
+## 11         10.3         +1.8           +0.23            8              3
+## 12          6.1         +3.1           +0.39            8              2
+## 13          8.6         -0.8           -0.10            8              3
+## 14          5.9         +1.4           +0.18            8              3
+## 15          4.3         +4.6           +0.66            9              1
+## 16          6.0         +5.0           +0.63            8              1
+## 17          5.4         +3.5           +0.44            8              2
+## 18          6.5         +0.8           +0.11            9              3
+## 19          8.9         +5.5           +0.61            7              1
+## 20          3.8         +5.5           +0.79            9              1
+## 21          6.9         +2.8           +0.35            8              1
+## 22          6.2         -0.9           -0.12            8              2
+## 23         10.3         +2.6           +0.33            8              1
+## 24          7.7         -0.2           -0.03            8              1
+## 25          8.6         +1.6           +0.20            8              1
+## 26         11.6         -2.9           -0.36            8              2
+## 27          8.3         -0.7           -0.09            8              1
+## 28          7.6         +5.4           +0.60            7              0
+## 29          6.5         +0.1           +0.01            8              2
+## 30          5.3         +4.7           +0.59            8              1
+## 31         10.7         -3.9           -0.43            7              0
+##    PE_Visitante.2 PP_Visitante.3 GF_Visitante.4 GC_Visitante.5 DG_Visitante.6
+## 2               5              1              8              4             +4
+## 3               4              0              8              5             +3
+## 4               2              3             10              9             +1
+## 5               5              0              7              2             +5
+## 6               3              3              7             10             -3
+## 7               1              4             12             11             +1
+## 8               3              2              8              7             +1
+## 9               1              3             10              7             +3
+## 10              4              1              5              3             +2
+## 11              3              2              8              7             +1
+## 12              4              2              7              8             -1
+## 13              3              2              8              6             +2
+## 14              1              4              6              6              0
+## 15              4              4              8             14             -6
+## 16              4              3              4              6             -2
+## 17              2              4              6             11             -5
+## 18              2              4             12             15             -3
+## 19              1              5              9             14             -5
+## 20              1              7              5             17            -12
+## 21              4              3              4             13             -9
+## 22              2              4              5             13             -8
+## 23              1              6              4             11             -7
+## 24              1              6              2             11             -9
+## 25              3              4              5             13             -8
+## 26              1              5              9             10             -1
+## 27              1              6              5             13             -8
+## 28              1              6              3             11             -8
+## 29              1              5              5             15            -10
+## 30              5              2              4              5             -1
+## 31              2              5              1              7             -6
+##    Pts_Visitante.7 Pts/PJ_Visitante.8 xG_Visitante.9 xGA_Visitante.10
+## 2               14               1.56            7.8              7.1
+## 3               13               1.86            8.7              7.7
+## 4               11               1.38            9.0              9.7
+## 5               11               1.57            7.2              5.1
+## 6                9               1.13            6.1             11.6
+## 7               13               1.44            9.5             12.4
+## 8               12               1.50            7.5              8.9
+## 9               13               1.63            7.6              9.0
+## 10              13               1.63            5.9              5.9
+## 11              12               1.50            6.5             12.6
+## 12              10               1.25            7.4              7.8
+## 13              12               1.50            6.6              8.1
+## 14              10               1.25            8.0             10.8
+## 15               7               0.78            9.5             11.5
+## 16               7               0.88            8.2             10.0
+## 17               8               1.00            8.9             13.5
+## 18              11               1.22            6.8             13.5
+## 19               4               0.57            7.7             10.1
+## 20               4               0.44            6.9             14.6
+## 21               7               0.88            5.9              9.6
+## 22               8               1.00            4.5             10.4
+## 23               4               0.50            6.2             12.0
+## 24               4               0.50            6.2             10.5
+## 25               6               0.75            6.1             13.8
+## 26               7               0.88            6.6              7.6
+## 27               4               0.50            7.1             13.7
+## 28               1               0.14            6.4              9.6
+## 29               7               0.88            4.5              9.8
+## 30               8               1.00            8.6              8.5
+## 31               2               0.29            5.2              8.9
+##    xGD_Visitante.11 xGD/90_Visitante.12
+## 2              +0.7               +0.08
+## 3              +1.0               +0.15
+## 4              -0.7               -0.09
+## 5              +2.0               +0.29
+## 6              -5.5               -0.69
+## 7              -2.9               -0.32
+## 8              -1.4               -0.18
+## 9              -1.4               -0.17
+## 10             -0.1               -0.01
+## 11             -6.1               -0.76
+## 12             -0.5               -0.06
+## 13             -1.5               -0.19
+## 14             -2.8               -0.35
+## 15             -2.0               -0.22
+## 16             -1.8               -0.23
+## 17             -4.7               -0.59
+## 18             -6.8               -0.75
+## 19             -2.4               -0.35
+## 20             -7.7               -0.85
+## 21             -3.7               -0.47
+## 22             -5.9               -0.73
+## 23             -5.7               -0.71
+## 24             -4.3               -0.53
+## 25             -7.7               -0.96
+## 26             -1.0               -0.12
+## 27             -6.6               -0.82
+## 28             -3.2               -0.46
+## 29             -5.3               -0.66
+## 30             +0.1               +0.01
+## 31             -3.7               -0.53
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{datos\_localia }\OtherTok{=}\NormalTok{ tabla\_localia }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{Puntos =} \FunctionTok{as.numeric}\NormalTok{(Pts\_Local}\FloatTok{.7}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{as.numeric}\NormalTok{(Pts\_Visitante}\FloatTok{.7}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{Ganados\_local =} \FunctionTok{as.numeric}\NormalTok{(PG\_Local}\FloatTok{.1}\NormalTok{),}
+         \AttributeTok{Ganados\_visitante =} \FunctionTok{as.numeric}\NormalTok{(PG\_Visitante}\FloatTok{.1}\NormalTok{)) }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{modelo\_local }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(}\FunctionTok{lm}\NormalTok{(Puntos }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Ganados\_local, }\AttributeTok{data =}\NormalTok{ datos\_localia))}\SpecialCharTok{$}\NormalTok{r.squared}
+
+\NormalTok{modelo\_visitante }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(}\FunctionTok{lm}\NormalTok{(Puntos }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Ganados\_visitante, }\AttributeTok{data =}\NormalTok{ datos\_localia))}\SpecialCharTok{$}\NormalTok{r.squared}
+
+\NormalTok{modelo\_local}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 0.7185376
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{modelo\_visitante}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 0.5565361
+\end{verbatim}
+
+El modelo local tiene un R2 más grande, por lo que pareciera ser que
+ganar de local explicaría mejor el desempeño general del equipo.
+
+\subsection{Analizando requests}\label{analizando-requests}
+
+\textbf{httr2} es una librería que permite enviar solicitudes a través
+del protocolo HTTPS.
+
+El comando \textbf{get()} es el que vamos a usar para traer la
+información de una página. Cada vez que ejecutamos el comando get
+estamos enviando una consulta al servidor. Hay que ser responsables en
+el uso de las consultas ya que si se ejecutan demasiadas pueden generar
+problemas en el servidor o incluso pueden bloquear nuestra IP por uso
+indebido.
+
+En este caso, vamos a tratar de sacar los titulares de Pagina12.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p12 }\OtherTok{=} \FunctionTok{request}\NormalTok{(}\StringTok{"https://www.pagina12.com.ar/"}\NormalTok{)}
+
+\FunctionTok{req\_perform}\NormalTok{(p12)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## <httr2_response>
+\end{verbatim}
+
+\begin{verbatim}
+## GET https://www.pagina12.com.ar/
+\end{verbatim}
+
+\begin{verbatim}
+## Status: 200 OK
+\end{verbatim}
+
+\begin{verbatim}
+## Content-Type: text/html
+\end{verbatim}
+
+\begin{verbatim}
+## Body: In memory (505232 bytes)
+\end{verbatim}
+
+Acá podemos chequear las distintas posibilidades de status. Nos tocó 200
+así que funcionó!
+
+\pandocbounded{\includegraphics[keepaspectratio]{status_codes.png}}
+
+Para poder leer bien lo que hay adentro de nuestro request, vamos a usar
+la función read\_html() de \{rvest\} que nos devuelve la información del
+html en un formato facil de explorar con R (y en formato tidy!)
+
+Si vemos lo que hay adentro, vamos a entender poco.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pagina12 }\OtherTok{\textless{}{-}} \FunctionTok{read\_html}\NormalTok{(}\StringTok{"https://www.pagina12.com.ar/"}\NormalTok{)}
+
+\NormalTok{pagina12}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## {html_document}
+## <html class="no-js " lang="es">
+## [1] <head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8 ...
+## [2] <body class="bg-gray ">\n<div>\n<div class="ads-oop"><div id="div-gpt-ad- ...
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{htmltags.png}}
+
+Un poco lo mismo que encontraremos si inspeccionamos la página con
+Chrome
+
+\pandocbounded{\includegraphics[keepaspectratio]{pagina12.png}}
+
+Lo que nos va a interesar es poder hacer \emph{crawling} dentro del html
+hasta encontrar las etiquetas que contengan la información que queremos.
+
+Para identificar los titulares de Pagina12 deberíamos buscar las
+etiquetas ``h2'' mediante html\_elements()
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{elementos\_h2 }\OtherTok{\textless{}{-}} \FunctionTok{html\_elements}\NormalTok{(pagina12,}\StringTok{"h2"}\NormalTok{) }
+\NormalTok{elementos\_h2}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## {xml_nodeset (182)}
+##  [1] <h2 class="element title"><a href="https://www.pagina12.com.ar/828882-el ...
+##  [2] <h2 class="is-display-inline article-title"><a class="p12-separator--rig ...
+##  [3] <h2 class="is-display-inline article-title"><a class="p12-separator--rig ...
+##  [4] <h2 class="is-display-inline article-title"><a class="p12-separator--rig ...
+##  [5] <h2 class="is-display-inline article-title"><a class="title" href="https ...
+##  [6] <h2 class="is-display-inline article-title"><a class="p12-separator--rig ...
+##  [7] <h2 class="is-display-inline article-title"><a class="p12-separator--rig ...
+##  [8] <h2 class="is-display-inline article-title"><a class="p12-separator--rig ...
+##  [9] <h2 class="is-display-inline article-title"><a class="p12-separator--rig ...
+## [10] <h2 class="is-display-inline article-title"><a class="p12-separator--rig ...
+## [11] <h2 class="is-display-inline article-title"><a class="p12-separator--rig ...
+## [12] <h2 class="is-display-inline article-title"><a class="p12-separator--rig ...
+## [13] <h2 class="is-display-inline article-title"><a class="p12-separator--rig ...
+## [14] <h2 class="is-display-inline article-title"><a class="p12-separator--rig ...
+## [15] <h2 class="is-display-inline article-title"><a class="title" href="https ...
+## [16] <h2 class="is-display-inline article-title"><a class="p12-separator--rig ...
+## [17] <h2 class="is-display-inline article-title"><a class="p12-separator--rig ...
+## [18] <h2 class="is-display-inline article-title"><a class="p12-separator--rig ...
+## [19] <h2 class="is-display-inline article-title"><a class="title" href="https ...
+## [20] <h2 class="is-display-inline article-title"><a class="p12-separator--rig ...
+## ...
+\end{verbatim}
+
+Con html\_text() extraemos el texto de cada elemento
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{html\_text}\NormalTok{(elementos\_h2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   [1] "El PakaPaka de Milei, una usina de adoctrinamiento"                                                        
+##   [2] "Siguen los cruces entre el ministro Caputo y Darín por el precio de las empanadas"                         
+##   [3] "🔴 En vivo. El gobierno y el PRO acordaron ir juntos en las elecciones en Provincia"                       
+##   [4] "Axel Kicillof criticó la campaña electoral de La Libertad Avanza en Provincia"                             
+##   [5] "Huracán y Platense: dos finalistas sin figuras ni derroches"                                               
+##   [6] "Un conductor embistió a una multitud que festejaba el campeonato del Liverpool"                            
+##   [7] "Condenaron a prisión perpetua a una historiadora por asesinar a su amigo "                                 
+##   [8] "Escándalo en Francia por el video de un cachetazo de Brigitte a Emmanuel Macron"                           
+##   [9] "Trump ahora dice que Putin está \"completamente loco\""                                                    
+##  [10] "OMS vuelve a recibir el encargo de analizar los efectos en la salud de una guerra nuclear "                
+##  [11] "El ingreso de turistas al país sigue en baja: en abril cayó 4,8% interanual  "                             
+##  [12] "El almuerzo secreto entre Petri y los jueces de Casación"                                                  
+##  [13] "🔴 En vivo. La cotización del dólar este lunes"                                                            
+##  [14] "La Reserva Federal de Estados Unidos anunció que dejará de aceptar ciertos dólares "                       
+##  [15] "Llegó el Plan Primavera"                                                                                   
+##  [16] "“El décimo default no es una fantasía demasiado lejana”"                                                   
+##  [17] "Netflix apuesta al cine argentino"                                                                         
+##  [18] "Las opciones que exploran Milei y los libertarios para competir contra Llaryora en Córdoba"                
+##  [19] "Volando por los aires"                                                                                     
+##  [20] "Adelanto del invierno: llega una ola de frío extremo a gran parte del país"                                
+##  [21] "¿Acaso no son buenas noticias?"                                                                            
+##  [22] "La asociación de pilotos denunció al gobierno ante la OIT"                                                 
+##  [23] "La final más sorpresiva"                                                                                   
+##  [24] "Mundo peronista"                                                                                           
+##  [25] "Las tarifas, impagables para usuarios e industrias"                                                        
+##  [26] "“El poder es para servir y no para servirse de los demás”"                                                 
+##  [27] "Nuevo viaducto Papa Francisco"                                                                             
+##  [28] "Gentes de por aquí"                                                                                        
+##  [29] "Monumento a Gaspar Yanga: del cimarronaje a la memoria colectiva"                                          
+##  [30] "Un amparo para defender el derecho a huelga"                                                               
+##  [31] "El discurso completo de Cristina Kirchner este 25 de mayo"                                                 
+##  [32] "Tierra del Fuego, una provincia fundamental para una Argentina grande  "                                   
+##  [33] "Durísimo discurso de García Cuerva en el Tedeum del 25 de mayo"                                            
+##  [34] "“El desafío de niño malo de Milei los enferma”: Víctor Hugo, lapidario tras el 25 de Mayo"                 
+##  [35] "Alberto Baños seguirá a cargo de la destrucción de las políticas de memoria"                               
+##  [36] "Corrientes vota el 31 de agosto: se eligen gobernador, diputados y senadores"                              
+##  [37] "Colapinto, una buena estrategia con Alpine y un resultado positivo"                                        
+##  [38] "La ciencia argentina está contra las cuerdas"                                                              
+##  [39] "“Vivimos la primera gran ola desdemocratizadora en un siglo”"                                              
+##  [40] "Por qué los índices de pobreza del Gobierno no coinciden con la realidad en la calle"                      
+##  [41] "Nuevos videos comprometen el juicio por la muerte de Maradona"                                             
+##  [42] "Fábricas de bebés: turismo reproductivo y negocios millonarios en Argentina"                               
+##  [43] "Planeta lleno, modelo económico contento"                                                                  
+##  [44] "Trump ensaya su \"guerra híbrida\" contra Lula"                                                            
+##  [45] "Una renuncia cada cuatro días: así es el éxodo de funcionarios del Gobierno de Milei"                      
+##  [46] "Avanza la desregulación en la aviación: \"Vamos a una extranjerización total\""                            
+##  [47] "\"Hay un problema macro importante que el Gobierno está tratando de solucionar con este manotazo\""        
+##  [48] "Final o interregno: un acto de fe"                                                                         
+##  [49] "Malas palabras"                                                                                            
+##  [50] "Acelerando las políticas de ajuste"                                                                        
+##  [51] "El legado de Ruy Mauro Marini"                                                                             
+##  [52] "Cuándo será la próxima carrera de Colapinto en la Fórmula 1"                                               
+##  [53] "Los reflejos de Franco Colapinto para evitar el choque con su compañero Pierre Gasly"                      
+##  [54] "¿Vuelve el león?: cómo será el nuevo escudo de Estudiantes de La Plata"                                    
+##  [55] "Hernán Galíndez: \"La alegría es muy grande, hay que valorar el esfuerzo que hicimos\""                    
+##  [56] "“El poder es para servir y no para servirse de los demás”"                                                 
+##  [57] "Las tarifas, impagables para usuarios e industrias"                                                        
+##  [58] "Nuevo viaducto Papa Francisco"                                                                             
+##  [59] "Cuando el vecino pide voz en la nueva Constitución"                                                        
+##  [60] "Javkin y Pullaro por un país federal"                                                                      
+##  [61] "Mapas de calor para eficientizar el servicio"                                                              
+##  [62] "La canasta menstrual subió más de 6.000% y Milei elimina programas de acceso"                              
+##  [63] "Morales perdió una demanda contra un abogado que pedía explicaciones por Cannava"                          
+##  [64] "Alegatos en el juicio a tres policías por la muerte de un hombre"                                          
+##  [65] "Fabio Morábito: \"No creo que haya un alma femenina o masculina\""                                         
+##  [66] "Fabio Morábito: \"No creo que haya un alma femenina o masculina\""                                         
+##  [67] "“Tierra de mafia”, por Paramount+: el crimen a la hora del té"                                             
+##  [68] "Rick and Morty, un clásico que no pierde lo vanguardista"                                                  
+##  [69] "Woody Allen lanza su primera novela"                                                                       
+##  [70] "Márcia Faria, Mercedes Morán y la lucha de una Abuela en pantalla"                                         
+##  [71] "Split Fiction, un videojuego que le discute a su época"                                                    
+##  [72] "\"Los juegos de rol de mesa nunca serán reemplazados\""                                                    
+##  [73] "Winona Riders, la cabalgata que no termina"                                                                
+##  [74] "Bad Bunny y Eladio Carrión en Buenos Aires, los 15 años de IndieFolks, y más"                              
+##  [75] "Más impuestos para los ricos"                                                                              
+##  [76] "Más impuestos para los ricos y menos para el resto"                                                        
+##  [77] "Deuda récord y desarrollo en retirada"                                                                     
+##  [78] "El ascenso de China y la rivalidad con los Estados Unidos"                                                 
+##  [79] "Su propio mundo"                                                                                           
+##  [80] "Maura Delpero presenta su película \"Vermiglio\" antes de su estreno en cines"                             
+##  [81] "\"Siestario\", de los arquitectos rosarinos Juan Manuel Pachué y Marco Zampieron"                          
+##  [82] "\"Andor\", la más adulta entre las series vinculadas a Star Wars "                                         
+##  [83] "En vida"                                                                                                   
+##  [84] "Cien años del nacimiento de Haroldo Conti"                                                                 
+##  [85] "Haroldo Conti y los bandidos de tierra y agua"                                                             
+##  [86] "Lo peor del patriarcado"                                                                                   
+##  [87] "Qué varones están al frente"                                                                               
+##  [88] "Estudiantes a la intemperie: el Plan Progresar sufrió una caída de casi el 70% "                           
+##  [89] "La Decisión. Un libro sobre el aborto en las voces de las protagonistas    "                               
+##  [90] "Futurismo andino"                                                                                          
+##  [91] "¿Cómo captan los algoritmos la diversidad del cuerpo humano? "                                             
+##  [92] "Jorge Polaco, homenaje a un inclasificable"                                                                
+##  [93] "En el país de María Elena: bagualas, tortugas y comunistas"                                                
+##  [94] "No es una buena noticia"                                                                                   
+##  [95] "La historia del blindaje del año 2000: festejo y un año después, las cacerolas"                            
+##  [96] "La marcha del ajuste eterno"                                                                               
+##  [97] "¿El reciclaje de baterías puede reducir la presión de la minería de litio?"                                
+##  [98] "Aquí me tienes"                                                                                            
+##  [99] "El chico banda"                                                                                            
+## [100] "El regreso como solista de Juanito El Cantor"                                                              
+## [101] "\"Un hombre diferente\" de Aaron Schimberg"                                                                
+## [102] "Una temporada en el infierno"                                                                              
+## [103] "Se publica \"Arderá el viento\", la novela de Guillermo Saccomanno ganadora del Premio Alfaguara"          
+## [104] "\"Los hechos de Key Biscayne\" de Xita Rubert, una de las ganadoras ex aequo del Premio Herralde de Novela"
+## [105] "\"La glándula de Ícaro\", los cuentos de Anna Starobinets"                                                 
+## [106] "La noche es sueño"                                                                                         
+## [107] "Los dibujos alucinados de Bárbara Bianca LaVogue "                                                         
+## [108] "Hotel Riverie: revisitar el pasado desde una mirada oblicua"                                               
+## [109] "El colectivo travesti-trans trabaja en una Ley de Reparación Histórica"                                    
+## [110] "Más impuestos para los ricos"                                                                              
+## [111] "Más impuestos para los ricos y menos para el resto"                                                        
+## [112] "Deuda récord y desarrollo en retirada"                                                                     
+## [113] "El ascenso de China y la rivalidad con los Estados Unidos"                                                 
+## [114] "Su propio mundo"                                                                                           
+## [115] "Maura Delpero presenta su película \"Vermiglio\" antes de su estreno en cines"                             
+## [116] "\"Siestario\", de los arquitectos rosarinos Juan Manuel Pachué y Marco Zampieron"                          
+## [117] "\"Andor\", la más adulta entre las series vinculadas a Star Wars "                                         
+## [118] "En vida"                                                                                                   
+## [119] "Cien años del nacimiento de Haroldo Conti"                                                                 
+## [120] "Haroldo Conti y los bandidos de tierra y agua"                                                             
+## [121] "Lo peor del patriarcado"                                                                                   
+## [122] "Qué varones están al frente"                                                                               
+## [123] "Estudiantes a la intemperie: el Plan Progresar sufrió una caída de casi el 70% "                           
+## [124] "La Decisión. Un libro sobre el aborto en las voces de las protagonistas    "                               
+## [125] "Futurismo andino"                                                                                          
+## [126] "¿Cómo captan los algoritmos la diversidad del cuerpo humano? "                                             
+## [127] "Jorge Polaco, homenaje a un inclasificable"                                                                
+## [128] "En el país de María Elena: bagualas, tortugas y comunistas"                                                
+## [129] "No es una buena noticia"                                                                                   
+## [130] "La historia del blindaje del año 2000: festejo y un año después, las cacerolas"                            
+## [131] "La marcha del ajuste eterno"                                                                               
+## [132] "¿El reciclaje de baterías puede reducir la presión de la minería de litio?"                                
+## [133] "Aquí me tienes"                                                                                            
+## [134] "El chico banda"                                                                                            
+## [135] "El regreso como solista de Juanito El Cantor"                                                              
+## [136] "\"Un hombre diferente\" de Aaron Schimberg"                                                                
+## [137] "Una temporada en el infierno"                                                                              
+## [138] "Se publica \"Arderá el viento\", la novela de Guillermo Saccomanno ganadora del Premio Alfaguara"          
+## [139] "\"Los hechos de Key Biscayne\" de Xita Rubert, una de las ganadoras ex aequo del Premio Herralde de Novela"
+## [140] "\"La glándula de Ícaro\", los cuentos de Anna Starobinets"                                                 
+## [141] "La noche es sueño"                                                                                         
+## [142] "Los dibujos alucinados de Bárbara Bianca LaVogue "                                                         
+## [143] "Hotel Riverie: revisitar el pasado desde una mirada oblicua"                                               
+## [144] "El colectivo travesti-trans trabaja en una Ley de Reparación Histórica"                                    
+## [145] "Alejandro Manuel Morales, José Alberto Martín Romero Stagnaro"                                             
+## [146] "Mundo peronista"                                                                                           
+## [147] "Natalia Lafourcade"                                                                                        
+## [148] "Juan Ingaramo"                                                                                             
+## [149] "Clásico y moderno"                                                                                         
+## [150] "El desorden económico contra la democracia"                                                                
+## [151] "¿Te acordás, hermano?"                                                                                     
+## [152] "La Argentina de los trabajadores"                                                                          
+## [153] "Tienen entre 60 y 30 años y buscan la verdad sobre sus raíces"                                             
+## [154] "El crimen de Sara Millerey y la crueldad hacia las personas trans en América Latina "                      
+## [155] "Masiva marcha en Panamá contra la presencia militar de Estados Unidos"                                     
+## [156] "Solo nosotros. Una conversación estadounidense"                                                            
+## [157] "Las madres negras importan"                                                                                
+## [158] "Libertad, cadenas y la revolución inconclusa"                                                              
+## [159] "GODeportivo"                                                                                               
+## [160] "H.G.O. Parte 1"                                                                                            
+## [161] "H.G.O. Parte 2"                                                                                            
+## [162] "El plan de paz de Trump favorece a Rusia, acorrala a Ucrania y humilla a Europa "                          
+## [163] "Los favores del rey Juan Carlos I de España a la dictadura de Videla"                                      
+## [164] "Murió María Branyas, la persona más longeva del mundo."                                                    
+## [165] "Siguen los cruces entre el ministro Caputo y Ricardo Darín por el precio de las empanadas "                
+## [166] "La asociación de pilotos denunció al gobierno ante la OIT"                                                 
+## [167] "Corrientes vota el 31 de agosto: se eligen gobernador, diputados y senadores"                              
+## [168] "El ingreso de turistas al país sigue en baja: en abril cayó 4,8% interanual  "                             
+## [169] "Dólar blue, dólar hoy: a cuánto cotizan el lunes 26 de mayo de 2025"                                       
+## [170] "El avance de la ola importadora"                                                                           
+## [171] "¿Acaso no son buenas noticias?"                                                                            
+## [172] "OMS vuelve a recibir el encargo de analizar los efectos en la salud de una guerra nuclear "                
+## [173] "Cierran escuelas en Grecia por brote de estreptococo"                                                      
+## [174] "Trump ahora dice que Putin está \"completamente loco\""                                                    
+## [175] "La Reserva Federal de Estados Unidos anunció que dejará de aceptar ciertos dólares "                       
+## [176] "Escándalo en Francia por el video de un cachetazo de Brigitte a Emmanuel Macron"                           
+## [177] "El PakaPaka de Milei, una usina de adoctrinamiento"                                                        
+## [178] "Netflix apuesta al cine argentino"                                                                         
+## [179] "\"Dept. Q”, por Netflix: el inspector misántropo"                                                          
+## [180] "Carlo Ancelotti ya hace de líder en Brasil"                                                                
+## [181] "Un conductor embistió a una multitud que festejaba el campeonato ganado por el Liverpool "                 
+## [182] "Huracán y Platense: dos finalistas sin figuras ni derroches"
+\end{verbatim}
+
+Todo esto lo podríamos haber hecho más sencillo con unos buenos pipes!
+Incluso, pasandolo a un dataframe
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{titulares\_p12 }\OtherTok{\textless{}{-}} \FunctionTok{read\_html}\NormalTok{(}\StringTok{"https://www.pagina12.com.ar/"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{html\_elements}\NormalTok{(}\StringTok{"h2"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{html\_text}\NormalTok{() }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{as.data.frame}\NormalTok{()}
+
+\NormalTok{titulares\_p12}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                                                                                                            .
+## 1                                                         El PakaPaka de Milei, una usina de adoctrinamiento
+## 2                          Siguen los cruces entre el ministro Caputo y Darín por el precio de las empanadas
+## 3                         🔴 En vivo. El gobierno y el PRO acordaron ir juntos en las elecciones en Provincia
+## 4                              Axel Kicillof criticó la campaña electoral de La Libertad Avanza en Provincia
+## 5                                                Huracán y Platense: dos finalistas sin figuras ni derroches
+## 6                             Un conductor embistió a una multitud que festejaba el campeonato del Liverpool
+## 7                                  Condenaron a prisión perpetua a una historiadora por asesinar a su amigo 
+## 8                            Escándalo en Francia por el video de un cachetazo de Brigitte a Emmanuel Macron
+## 9                                                       Trump ahora dice que Putin está "completamente loco"
+## 10                OMS vuelve a recibir el encargo de analizar los efectos en la salud de una guerra nuclear 
+## 11                             El ingreso de turistas al país sigue en baja: en abril cayó 4,8% interanual  
+## 12                                                  El almuerzo secreto entre Petri y los jueces de Casación
+## 13                                                             🔴 En vivo. La cotización del dólar este lunes
+## 14                       La Reserva Federal de Estados Unidos anunció que dejará de aceptar ciertos dólares 
+## 15                                                                                   Llegó el Plan Primavera
+## 16                                                   “El décimo default no es una fantasía demasiado lejana”
+## 17                                                                         Netflix apuesta al cine argentino
+## 18                Las opciones que exploran Milei y los libertarios para competir contra Llaryora en Córdoba
+## 19                                                                                     Volando por los aires
+## 20                                Adelanto del invierno: llega una ola de frío extremo a gran parte del país
+## 21                                                                            ¿Acaso no son buenas noticias?
+## 22                                                 La asociación de pilotos denunció al gobierno ante la OIT
+## 23                                                                                   La final más sorpresiva
+## 24                                                                                           Mundo peronista
+## 25                                                        Las tarifas, impagables para usuarios e industrias
+## 26                                                 “El poder es para servir y no para servirse de los demás”
+## 27                                                                             Nuevo viaducto Papa Francisco
+## 28                                                                                        Gentes de por aquí
+## 29                                          Monumento a Gaspar Yanga: del cimarronaje a la memoria colectiva
+## 30                                                               Un amparo para defender el derecho a huelga
+## 31                                                 El discurso completo de Cristina Kirchner este 25 de mayo
+## 32                                   Tierra del Fuego, una provincia fundamental para una Argentina grande  
+## 33                                            Durísimo discurso de García Cuerva en el Tedeum del 25 de mayo
+## 34                 “El desafío de niño malo de Milei los enferma”: Víctor Hugo, lapidario tras el 25 de Mayo
+## 35                               Alberto Baños seguirá a cargo de la destrucción de las políticas de memoria
+## 36                              Corrientes vota el 31 de agosto: se eligen gobernador, diputados y senadores
+## 37                                        Colapinto, una buena estrategia con Alpine y un resultado positivo
+## 38                                                              La ciencia argentina está contra las cuerdas
+## 39                                              “Vivimos la primera gran ola desdemocratizadora en un siglo”
+## 40                      Por qué los índices de pobreza del Gobierno no coinciden con la realidad en la calle
+## 41                                             Nuevos videos comprometen el juicio por la muerte de Maradona
+## 42                               Fábricas de bebés: turismo reproductivo y negocios millonarios en Argentina
+## 43                                                                  Planeta lleno, modelo económico contento
+## 44                                                              Trump ensaya su "guerra híbrida" contra Lula
+## 45                      Una renuncia cada cuatro días: así es el éxodo de funcionarios del Gobierno de Milei
+## 46                              Avanza la desregulación en la aviación: "Vamos a una extranjerización total"
+## 47          "Hay un problema macro importante que el Gobierno está tratando de solucionar con este manotazo"
+## 48                                                                         Final o interregno: un acto de fe
+## 49                                                                                            Malas palabras
+## 50                                                                        Acelerando las políticas de ajuste
+## 51                                                                             El legado de Ruy Mauro Marini
+## 52                                               Cuándo será la próxima carrera de Colapinto en la Fórmula 1
+## 53                      Los reflejos de Franco Colapinto para evitar el choque con su compañero Pierre Gasly
+## 54                                    ¿Vuelve el león?: cómo será el nuevo escudo de Estudiantes de La Plata
+## 55                      Hernán Galíndez: "La alegría es muy grande, hay que valorar el esfuerzo que hicimos"
+## 56                                                 “El poder es para servir y no para servirse de los demás”
+## 57                                                        Las tarifas, impagables para usuarios e industrias
+## 58                                                                             Nuevo viaducto Papa Francisco
+## 59                                                        Cuando el vecino pide voz en la nueva Constitución
+## 60                                                                      Javkin y Pullaro por un país federal
+## 61                                                              Mapas de calor para eficientizar el servicio
+## 62                              La canasta menstrual subió más de 6.000% y Milei elimina programas de acceso
+## 63                          Morales perdió una demanda contra un abogado que pedía explicaciones por Cannava
+## 64                                          Alegatos en el juicio a tres policías por la muerte de un hombre
+## 65                                           Fabio Morábito: "No creo que haya un alma femenina o masculina"
+## 66                                           Fabio Morábito: "No creo que haya un alma femenina o masculina"
+## 67                                             “Tierra de mafia”, por Paramount+: el crimen a la hora del té
+## 68                                                  Rick and Morty, un clásico que no pierde lo vanguardista
+## 69                                                                       Woody Allen lanza su primera novela
+## 70                                         Márcia Faria, Mercedes Morán y la lucha de una Abuela en pantalla
+## 71                                                    Split Fiction, un videojuego que le discute a su época
+## 72                                                      "Los juegos de rol de mesa nunca serán reemplazados"
+## 73                                                                Winona Riders, la cabalgata que no termina
+## 74                              Bad Bunny y Eladio Carrión en Buenos Aires, los 15 años de IndieFolks, y más
+## 75                                                                              Más impuestos para los ricos
+## 76                                                        Más impuestos para los ricos y menos para el resto
+## 77                                                                     Deuda récord y desarrollo en retirada
+## 78                                                 El ascenso de China y la rivalidad con los Estados Unidos
+## 79                                                                                           Su propio mundo
+## 80                               Maura Delpero presenta su película "Vermiglio" antes de su estreno en cines
+## 81                            "Siestario", de los arquitectos rosarinos Juan Manuel Pachué y Marco Zampieron
+## 82                                           "Andor", la más adulta entre las series vinculadas a Star Wars 
+## 83                                                                                                   En vida
+## 84                                                                 Cien años del nacimiento de Haroldo Conti
+## 85                                                             Haroldo Conti y los bandidos de tierra y agua
+## 86                                                                                   Lo peor del patriarcado
+## 87                                                                               Qué varones están al frente
+## 88                           Estudiantes a la intemperie: el Plan Progresar sufrió una caída de casi el 70% 
+## 89                               La Decisión. Un libro sobre el aborto en las voces de las protagonistas    
+## 90                                                                                          Futurismo andino
+## 91                                             ¿Cómo captan los algoritmos la diversidad del cuerpo humano? 
+## 92                                                                Jorge Polaco, homenaje a un inclasificable
+## 93                                                En el país de María Elena: bagualas, tortugas y comunistas
+## 94                                                                                   No es una buena noticia
+## 95                            La historia del blindaje del año 2000: festejo y un año después, las cacerolas
+## 96                                                                               La marcha del ajuste eterno
+## 97                                ¿El reciclaje de baterías puede reducir la presión de la minería de litio?
+## 98                                                                                            Aquí me tienes
+## 99                                                                                            El chico banda
+## 100                                                             El regreso como solista de Juanito El Cantor
+## 101                                                                 "Un hombre diferente" de Aaron Schimberg
+## 102                                                                             Una temporada en el infierno
+## 103           Se publica "Arderá el viento", la novela de Guillermo Saccomanno ganadora del Premio Alfaguara
+## 104 "Los hechos de Key Biscayne" de Xita Rubert, una de las ganadoras ex aequo del Premio Herralde de Novela
+## 105                                                  "La glándula de Ícaro", los cuentos de Anna Starobinets
+## 106                                                                                        La noche es sueño
+## 107                                                        Los dibujos alucinados de Bárbara Bianca LaVogue 
+## 108                                              Hotel Riverie: revisitar el pasado desde una mirada oblicua
+## 109                                   El colectivo travesti-trans trabaja en una Ley de Reparación Histórica
+## 110                                                                             Más impuestos para los ricos
+## 111                                                       Más impuestos para los ricos y menos para el resto
+## 112                                                                    Deuda récord y desarrollo en retirada
+## 113                                                El ascenso de China y la rivalidad con los Estados Unidos
+## 114                                                                                          Su propio mundo
+## 115                              Maura Delpero presenta su película "Vermiglio" antes de su estreno en cines
+## 116                           "Siestario", de los arquitectos rosarinos Juan Manuel Pachué y Marco Zampieron
+## 117                                          "Andor", la más adulta entre las series vinculadas a Star Wars 
+## 118                                                                                                  En vida
+## 119                                                                Cien años del nacimiento de Haroldo Conti
+## 120                                                            Haroldo Conti y los bandidos de tierra y agua
+## 121                                                                                  Lo peor del patriarcado
+## 122                                                                              Qué varones están al frente
+## 123                          Estudiantes a la intemperie: el Plan Progresar sufrió una caída de casi el 70% 
+## 124                              La Decisión. Un libro sobre el aborto en las voces de las protagonistas    
+## 125                                                                                         Futurismo andino
+## 126                                            ¿Cómo captan los algoritmos la diversidad del cuerpo humano? 
+## 127                                                               Jorge Polaco, homenaje a un inclasificable
+## 128                                               En el país de María Elena: bagualas, tortugas y comunistas
+## 129                                                                                  No es una buena noticia
+## 130                           La historia del blindaje del año 2000: festejo y un año después, las cacerolas
+## 131                                                                              La marcha del ajuste eterno
+## 132                               ¿El reciclaje de baterías puede reducir la presión de la minería de litio?
+## 133                                                                                           Aquí me tienes
+## 134                                                                                           El chico banda
+## 135                                                             El regreso como solista de Juanito El Cantor
+## 136                                                                 "Un hombre diferente" de Aaron Schimberg
+## 137                                                                             Una temporada en el infierno
+## 138           Se publica "Arderá el viento", la novela de Guillermo Saccomanno ganadora del Premio Alfaguara
+## 139 "Los hechos de Key Biscayne" de Xita Rubert, una de las ganadoras ex aequo del Premio Herralde de Novela
+## 140                                                  "La glándula de Ícaro", los cuentos de Anna Starobinets
+## 141                                                                                        La noche es sueño
+## 142                                                        Los dibujos alucinados de Bárbara Bianca LaVogue 
+## 143                                              Hotel Riverie: revisitar el pasado desde una mirada oblicua
+## 144                                   El colectivo travesti-trans trabaja en una Ley de Reparación Histórica
+## 145                                            Alejandro Manuel Morales, José Alberto Martín Romero Stagnaro
+## 146                                                                                          Mundo peronista
+## 147                                                                                       Natalia Lafourcade
+## 148                                                                                            Juan Ingaramo
+## 149                                                                                        Clásico y moderno
+## 150                                                               El desorden económico contra la democracia
+## 151                                                                                    ¿Te acordás, hermano?
+## 152                                                                         La Argentina de los trabajadores
+## 153                                            Tienen entre 60 y 30 años y buscan la verdad sobre sus raíces
+## 154                     El crimen de Sara Millerey y la crueldad hacia las personas trans en América Latina 
+## 155                                    Masiva marcha en Panamá contra la presencia militar de Estados Unidos
+## 156                                                           Solo nosotros. Una conversación estadounidense
+## 157                                                                               Las madres negras importan
+## 158                                                             Libertad, cadenas y la revolución inconclusa
+## 159                                                                                              GODeportivo
+## 160                                                                                           H.G.O. Parte 1
+## 161                                                                                           H.G.O. Parte 2
+## 162                         El plan de paz de Trump favorece a Rusia, acorrala a Ucrania y humilla a Europa 
+## 163                                     Los favores del rey Juan Carlos I de España a la dictadura de Videla
+## 164                                                   Murió María Branyas, la persona más longeva del mundo.
+## 165               Siguen los cruces entre el ministro Caputo y Ricardo Darín por el precio de las empanadas 
+## 166                                                La asociación de pilotos denunció al gobierno ante la OIT
+## 167                             Corrientes vota el 31 de agosto: se eligen gobernador, diputados y senadores
+## 168                            El ingreso de turistas al país sigue en baja: en abril cayó 4,8% interanual  
+## 169                                      Dólar blue, dólar hoy: a cuánto cotizan el lunes 26 de mayo de 2025
+## 170                                                                          El avance de la ola importadora
+## 171                                                                           ¿Acaso no son buenas noticias?
+## 172               OMS vuelve a recibir el encargo de analizar los efectos en la salud de una guerra nuclear 
+## 173                                                     Cierran escuelas en Grecia por brote de estreptococo
+## 174                                                     Trump ahora dice que Putin está "completamente loco"
+## 175                      La Reserva Federal de Estados Unidos anunció que dejará de aceptar ciertos dólares 
+## 176                          Escándalo en Francia por el video de un cachetazo de Brigitte a Emmanuel Macron
+## 177                                                       El PakaPaka de Milei, una usina de adoctrinamiento
+## 178                                                                        Netflix apuesta al cine argentino
+## 179                                                          "Dept. Q”, por Netflix: el inspector misántropo
+## 180                                                               Carlo Ancelotti ya hace de líder en Brasil
+## 181                Un conductor embistió a una multitud que festejaba el campeonato ganado por el Liverpool 
+## 182                                              Huracán y Platense: dos finalistas sin figuras ni derroches
+\end{verbatim}
+
+\subsection{Uso de APIs}\label{uso-de-apis}
+
+Una API (Application Programming Interface) define una sintaxis
+estandarízada que permite la comunicación entre nosotros (clientes) y un
+determinado servidor.
+
+Generalmente, cada API tiene sus instrucciones que describen la forma de
+comunicarnos con sus \textbf{endpoints} para extraer la información
+requerida a partir de una URL
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{endpoints.png}}
+\caption{Figura extraida del curso de Gustavo Juantorena
+\url{https://www.youtube.com/watch?v=yKi9-BfbfzQ&ab_channel=freeCodeCampEspa\%C3\%B1ol}
+Mirenlo!}
+\end{figure}
+
+Usualmente, la respuesta de una API llega en formato \emph{JSON}, que es
+un formato bastante distinto a los csv que venimos manejando.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{jsons.png}}
+\caption{Fuente:
+\url{https://www.youtube.com/watch?v=yKi9-BfbfzQ&ab_channel=freeCodeCampEspa\%C3\%B1ol}}
+\end{figure}
+
+\subsection{API Transporte BA - ECO
+BICIS}\label{api-transporte-ba---eco-bicis}
+
+El gobierno de la Ciudad de Buenos Aires tiene una API mas o menos piola
+para levantar datos sobre colectivos, subtes, trenes y bicis en el
+ámbito de la Ciudad \url{https://api-transporte.buenosaires.gob.ar/}
+
+\pandocbounded{\includegraphics[keepaspectratio]{API_transporte.png}}\\
+
+Para poder acceder a este tipo de APIs, es común tener que registrarse
+para obtener algún tipo de credencial. Se pueden registrar acá:
+\url{https://api-transporte.buenosaires.gob.ar/registro}
+
+Ahora si, vamos a probar descargar la información sobre las estaciones
+de eco bici de Buenos Aires
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{link\_api}\OtherTok{=}\StringTok{\textquotesingle{}https://apitransporte.buenosaires.gob.ar/ecobici/gbfs/stationInformation?\textquotesingle{}}
+\CommentTok{\# response = request(link\_api)}
+\CommentTok{\# response \%\textgreater{}\% }
+\CommentTok{\#   req\_perform()}
+\end{Highlighting}
+\end{Shaded}
+
+Estamos desautorizados (?) porque no pusimos las credenciales. Para
+hacerlo, tenemos que incluir las mismas dentro del parámetro
+\textbf{params}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{response }\OtherTok{\textless{}{-}} \FunctionTok{request}\NormalTok{(link\_api) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{req\_url\_query}\NormalTok{(}\AttributeTok{client\_id =} \StringTok{"f3429f52737b4e019607007f7454602f"}\NormalTok{,}
+               \AttributeTok{client\_secret=} \StringTok{"E09120C8BC17468fBd98Bd7F37173674"}\NormalTok{)}\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{req\_perform}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{credenciales }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}
+  \AttributeTok{client\_id =} \StringTok{"f3429f52737b4e019607007f7454602f"}\NormalTok{,}
+  \AttributeTok{client\_secret =} \StringTok{"E09120C8BC17468fBd98Bd7F37173674"}
+\NormalTok{)}
+
+\NormalTok{response }\OtherTok{\textless{}{-}} \FunctionTok{request}\NormalTok{(link\_api) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{req\_url\_query}\NormalTok{(}\SpecialCharTok{!!!}\NormalTok{credenciales) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{req\_perform}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+La vieja usanza:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(httr)}
+
+\NormalTok{credenciales }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}
+  \AttributeTok{client\_id =} \StringTok{"f3429f52737b4e019607007f7454602f"}\NormalTok{,}
+  \AttributeTok{client\_secret =} \StringTok{"E09120C8BC17468fBd98Bd7F37173674"}
+\NormalTok{)}
+
+\NormalTok{response }\OtherTok{\textless{}{-}} \FunctionTok{GET}\NormalTok{(link\_api, }\AttributeTok{query =}\NormalTok{ credenciales)}
+
+\FunctionTok{status\_code}\NormalTok{(response)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 200
+\end{verbatim}
+
+Para poder abrirlo, vamos a tener que usar \textbf{json()} y veremos la
+estructura de los datos.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(jsonlite)}
+
+\NormalTok{response }\OtherTok{\textless{}{-}} \FunctionTok{request}\NormalTok{(link\_api) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{req\_url\_query}\NormalTok{(}\AttributeTok{client\_id =} \StringTok{"f3429f52737b4e019607007f7454602f"}\NormalTok{,}
+               \AttributeTok{client\_secret=} \StringTok{"E09120C8BC17468fBd98Bd7F37173674"}\NormalTok{)}\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{req\_perform}\NormalTok{()}
+
+\NormalTok{estaciones\_info }\OtherTok{=}\NormalTok{ response }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{resp\_body\_json}\NormalTok{(}\AttributeTok{simplifyVector =}\NormalTok{ T)}
+ 
+\NormalTok{estaciones\_info\_df }\OtherTok{\textless{}{-}}\FunctionTok{as.data.frame}\NormalTok{(estaciones\_info}\SpecialCharTok{$}\NormalTok{data}\SpecialCharTok{$}\NormalTok{stations)}
+\end{Highlighting}
+\end{Shaded}
+
+Como ya es costumbre, lxs invito a chusmear los datos y limpiarlos un
+poco. Nos va a interesar quedarnos con el ID, la dirección, la
+capacidad, el código postal, el barrio, latitud y longitud de la
+estacion
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{estaciones\_info\_df }\OtherTok{=}\NormalTok{ estaciones\_info\_df }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{select}\NormalTok{(station\_id, name, address, capacity, groups, lat, lon) }
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Vamos a trabajar con algunas preguntas
+concretas:}\label{vamos-a-trabajar-con-algunas-preguntas-concretas}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  ¿Cuál es el barrio con más estaciones?
+\item
+  ¿Cuál es el barrio con más capacidad en promedio?
+\item
+  ¿Hay una relación entre la cantidad de estaciones y la capacidad?
+\end{enumerate}
+
+1 ¿Cuál es el barrio con más estaciones? La variable ``groups'' es una
+lista, asi que vamos a tener que desarmarla con as.character()
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{estaciones\_info\_df }\OtherTok{=}\NormalTok{ estaciones\_info\_df }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{groups =} \FunctionTok{as.character}\NormalTok{(groups))}
+
+
+\NormalTok{estaciones\_info\_df }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{group\_by}\NormalTok{(groups) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{cant\_estaciones =} \FunctionTok{n}\NormalTok{()) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(cant\_estaciones))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 50 x 2
+##    groups        cant_estaciones
+##    <chr>                   <int>
+##  1 PALERMO                    47
+##  2 BELGRANO                   22
+##  3 CABALLITO                  20
+##  4 RECOLETA                   17
+##  5 SAN NICOLAS                17
+##  6 BALVANERA                  14
+##  7 VILLA URQUIZA              14
+##  8 VILLA CRESPO               13
+##  9 ALMAGRO                    12
+## 10 SAAVEDRA                   12
+## # i 40 more rows
+\end{verbatim}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  ¿Cuál es el barrio con más capacidad en promedio?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{estaciones\_info\_df }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{group\_by}\NormalTok{(groups) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{capacidad\_barrio =} \FunctionTok{mean}\NormalTok{(capacity)) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(capacidad\_barrio))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 50 x 2
+##    groups        capacidad_barrio
+##    <chr>                    <dbl>
+##  1 character(0)              30  
+##  2 CONSTITUCION              26.8
+##  3 PUERTO MADERO             24.9
+##  4 RETIRO                    24.8
+##  5 SAN NICOLAS               21.6
+##  6 DEVOTO                    21.3
+##  7 ZONA 1                    20.4
+##  8 PALERMO                   20.0
+##  9 PARQUE CHAS               20  
+## 10 SAN CRISTOBAL             20  
+## # i 40 more rows
+\end{verbatim}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  ¿Hay una relación entre la cantidad de estaciones y la capacidad?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{estaciones\_info\_barrio }\OtherTok{\textless{}{-}}\NormalTok{ estaciones\_info\_df }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{group\_by}\NormalTok{(groups) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{cant\_estaciones =} \FunctionTok{n}\NormalTok{(),}
+            \AttributeTok{capacidad\_barrio =} \FunctionTok{mean}\NormalTok{(capacity)) }
+
+\NormalTok{m1 }\OtherTok{=} \FunctionTok{lm}\NormalTok{(cant\_estaciones }\SpecialCharTok{\textasciitilde{}}\NormalTok{ capacidad\_barrio, }\AttributeTok{data =}\NormalTok{ estaciones\_info\_barrio) }
+
+\NormalTok{m1\_summary }\OtherTok{=} \FunctionTok{summary}\NormalTok{(m1)}
+
+\NormalTok{estaciones\_info\_barrio }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{capacidad\_barrio, }\AttributeTok{y =}\NormalTok{ cant\_estaciones))}\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{()}\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{annotate}\NormalTok{(}\StringTok{"text"}\NormalTok{,}\AttributeTok{label =} \FunctionTok{paste}\NormalTok{(}\StringTok{"R² = "}\NormalTok{, }\FunctionTok{round}\NormalTok{(m1\_summary}\SpecialCharTok{$}\NormalTok{r.squared, }\AttributeTok{digits =} \DecValTok{2}\NormalTok{)),}
+                \AttributeTok{x =} \DecValTok{27}\NormalTok{, }\AttributeTok{y =} \DecValTok{40}\NormalTok{, }\AttributeTok{size =} \DecValTok{6}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Markdown_webscrapping_resuelto_files/figure-latex/unnamed-chunk-21-1.pdf}}
+
+\subsection{Vamos a analizar la información actual (tiempo real) de las
+estaciones}\label{vamos-a-analizar-la-informaciuxf3n-actual-tiempo-real-de-las-estaciones}
+
+Algo lindo sería analizar si hay estaciones o barrios que les vendría
+bien tener más bicis. Para eso, vamos a tener que ir al endpoint
+\url{https://apitransporte.buenosaires.gob.ar/ecobici/gbfs/stationStatus}?
+
+Vamos a responder las siguientes preguntas:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  ¿Cómo calcularías la disponibilidad de bicis de una estación? Es
+  decir, ¿Cuán usada es una estación?
+\item
+  ¿Las estaciones con más capacidad son las más usadas?
+\item
+  ¿Cómo podríamos identificar barrios con estaciones que sean poco
+  usadas?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{link\_api}\OtherTok{=}\StringTok{\textquotesingle{}https://apitransporte.buenosaires.gob.ar/ecobici/gbfs/stationStatus?\textquotesingle{}}
+
+
+\NormalTok{estaciones\_estado }\OtherTok{\textless{}{-}} \FunctionTok{request}\NormalTok{(link\_api) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{req\_url\_query}\NormalTok{(}\AttributeTok{client\_id =} \StringTok{"f3429f52737b4e019607007f7454602f"}\NormalTok{,}
+               \AttributeTok{client\_secret=} \StringTok{"E09120C8BC17468fBd98Bd7F37173674"}\NormalTok{)}\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{req\_perform}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{estaciones\_estado\_json }\OtherTok{=}\NormalTok{ estaciones\_estado }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{resp\_body\_json}\NormalTok{(}\AttributeTok{simplifyVector =}\NormalTok{ T)}
+
+\NormalTok{estaciones\_estado\_df }\OtherTok{\textless{}{-}}\NormalTok{ estaciones\_estado\_json}\SpecialCharTok{$}\NormalTok{data}\SpecialCharTok{$}\NormalTok{stations}
+\CommentTok{\# \%\textgreater{}\% }
+  \CommentTok{\# as.data.frame()}
+\end{Highlighting}
+\end{Shaded}
+
+Una posibilidad es calcular la \textbf{capacidad actual} como la suma
+entre las bicis disponibles y los docs disponibles La
+\textbf{disponibilidad} a mi se me ocurrió calcularla como la cantidad
+de bicis disponibles dividido por la capacidad actual
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{estaciones\_estado\_df }\OtherTok{=}\NormalTok{  estaciones\_estado\_df }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{capacidad\_actual =}\NormalTok{ num\_bikes\_available }\SpecialCharTok{+}\NormalTok{ num\_docks\_available,}
+         \AttributeTok{disponibilidad =}\NormalTok{ num\_bikes\_available }\SpecialCharTok{/}\NormalTok{ capacidad\_actual) }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{m1 }\OtherTok{=} \FunctionTok{lm}\NormalTok{(disponibilidad }\SpecialCharTok{\textasciitilde{}}\NormalTok{ num\_bikes\_disabled, }\AttributeTok{data =}\NormalTok{ estaciones\_estado\_df) }
+
+\NormalTok{m1\_summary }\OtherTok{=} \FunctionTok{summary}\NormalTok{(m1)}
+
+
+\NormalTok{estaciones\_estado\_df }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{num\_bikes\_disabled, }\AttributeTok{y =}\NormalTok{ disponibilidad))}\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{()}\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{)}\SpecialCharTok{+}
+  \CommentTok{\# annotate("text",label = paste("R² = ", round(m1\_summary$r.squared, digits = 2)),}
+  \CommentTok{\#               x = 45, y = 0.9, size = 6)+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 2 rows containing non-finite outside the scale range
+## (`stat_smooth()`).
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 2 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Markdown_webscrapping_resuelto_files/figure-latex/unnamed-chunk-25-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{estaciones\_info\_df }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{left\_join}\NormalTok{(estaciones\_estado\_df, }\AttributeTok{by =} \StringTok{"station\_id"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{group\_by}\NormalTok{(groups) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{cant\_estaciones =} \FunctionTok{n}\NormalTok{(),}
+        \AttributeTok{capacidad\_barrio =} \FunctionTok{mean}\NormalTok{(capacity),}
+        \AttributeTok{disponibilidad\_barrio =} \FunctionTok{mean}\NormalTok{(disponibilidad, }\AttributeTok{na.rm =}\NormalTok{ T)) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ lat, }\AttributeTok{y =}\NormalTok{ lon, }\AttributeTok{color =}\NormalTok{ disponibilidad\_barrio))}\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{size =} \DecValTok{3}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Markdown_webscrapping_resuelto_files/figure-latex/unnamed-chunk-26-1.pdf}}
+
+Una cosa importante para comentar es que las apis son básicamente
+páginas web que reciben parámetros. No es necesario tener programas
+especiales ni nada raro para conectarse
+
+Por ejemplo, para acceder a los datos de la información de estaciones de
+eco bici, podríamos entrar en esta web:
+\url{https://apitransporte.buenosaires.gob.ar/ecobici/gbfs/stationInformation?client_id=f3429f52737b4e019607007f7454602f&client_secret=E09120C8BC17468fBd98Bd7F37173674}
+que tiene el cliente y el secret metido en el medio.
+
+Sin embargo, acceder mediante código es clave cuando queremos volver más
+reproducible o automatizable el flujo de trabajo. Por ejemplo, este repo
+actualiza cada una hora la info de las estaciones de ecobici de ciudad
+universitaria
+\url{https://github.com/FedeGiovannetti/Eco_bici_Ciudad_Universitaria}
+
+Si alguien quiere sumarse a hacer algo con esta idea super simple (por
+ej, poner a disposición algun dashboard con info de las estaciones de
+Ciudad Universitaria) me avisan
+\href{mailto:giovannettipsi@gmail.com}{\nolinkurl{giovannettipsi@gmail.com}}
+
+\subsubsection{¿Qué días se usa más la
+bici?}\label{quuxe9-duxedas-se-usa-muxe1s-la-bici}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{eco\_bici\_ciudad }\OtherTok{=} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"https://raw.githubusercontent.com/FedeGiovannetti/Eco\_bici\_Ciudad\_Universitaria/refs/heads/main/data/full\_data.csv"}\NormalTok{)}
+
+
+\NormalTok{eco\_bici\_ciudad }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{dia =} \FunctionTok{factor}\NormalTok{(dia, }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Monday"}\NormalTok{, }\StringTok{"Tuesday"}\NormalTok{, }\StringTok{"Wednesday"}\NormalTok{, }\StringTok{"Thursday"}\NormalTok{, }\StringTok{"Friday"}\NormalTok{, }\StringTok{"Saturday"}\NormalTok{, }\StringTok{"Sunday"}\NormalTok{))) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{group\_by}\NormalTok{(dia) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{media\_bicis\_disponibles =} \FunctionTok{mean}\NormalTok{(num\_bikes\_available)) }\SpecialCharTok{\%\textgreater{}\%} 
+  
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ dia, }\AttributeTok{y =}\NormalTok{ media\_bicis\_disponibles)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Markdown_webscrapping_resuelto_files/figure-latex/unnamed-chunk-27-1.pdf}}
+
+\subsubsection{¿Cómo cambia la disponibilidad a lo largo del
+día?}\label{cuxf3mo-cambia-la-disponibilidad-a-lo-largo-del-duxeda}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(hms)}
+\FunctionTok{library}\NormalTok{(lubridate)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Adjuntando el paquete: 'lubridate'
+\end{verbatim}
+
+\begin{verbatim}
+## The following object is masked from 'package:hms':
+## 
+##     hms
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:base':
+## 
+##     date, intersect, setdiff, union
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{eco\_bici\_ciudad }\SpecialCharTok{\%\textgreater{}\%} 
+
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{hora =} \FunctionTok{hour}\NormalTok{(}\FunctionTok{as\_hms}\NormalTok{(hora))) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{group\_by}\NormalTok{(hora) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{media\_bicis\_disponibles =} \FunctionTok{mean}\NormalTok{(num\_bikes\_available)) }\SpecialCharTok{\%\textgreater{}\%} 
+  
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ hora, }\AttributeTok{y =}\NormalTok{ media\_bicis\_disponibles)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{()}\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{breaks =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\SpecialCharTok{:}\DecValTok{23}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Markdown_webscrapping_resuelto_files/figure-latex/unnamed-chunk-28-1.pdf}}
+
+\end{document}
